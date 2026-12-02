@@ -96,10 +96,10 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 
 ### Phase 5: account and real-time data (needs Justin; an hour of his time)
 
-- [ ] **P5.1** Justin completes Polymarket US identity verification in the iOS app, creates an API key, and adds it as GitHub secrets `PMUS_KEY_ID` and `PMUS_SECRET`. He confirms sports contracts are available to him.
+- [x] **P5.1** Justin completes Polymarket US identity verification in the iOS app, creates an API key, and adds it as GitHub secrets `PMUS_KEY_ID` and `PMUS_SECRET`. He confirms sports contracts are available to him.
 - [ ] **P5.2** Switch the recorder's Polymarket US leg to the authenticated websocket. Re-measure lead-lag against Kalshi with real-time data.
 - [ ] **P5.3** Read the fee schedule and any maker-rebate or liquidity-reward programme from the API and the rulebook; store them in `docs/FEES.md` with the date. Confirm automated quoting is allowed for retail API users.
-- [ ] **P5.4** Read-only account check: balances, open orders, order history. No orders placed.
+- [x] **P5.4** Read-only account check: balances, open orders, order history. No orders placed.
 
 ### Phase 6: live, small (only after Gate A and Justin's written go)
 
@@ -169,7 +169,7 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 ## 8. Only Justin can do these
 
 - [ ] Turn on GitHub Pages (P0.3).
-- [ ] Polymarket US verification and API key, added as GitHub secrets (P5.1).
+- [x] Polymarket US verification and API key, added as GitHub secrets (P5.1). Done 2026-12-02.
 - [ ] Confirm which exchanges and contract types his account may trade.
 - [ ] Decide on a paid odds feed for C2.
 - [ ] The written "go live" and the dollar cap (Phase 6).
@@ -204,3 +204,5 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 - 2026-12-02 The hourly cron (`7 * * * *`) has not fired yet; runs so far were triggered by pushes. Check the Actions tab for `schedule` events at the next session. If none by 2026-12-02 12:00 UTC, push an empty change to `.github/workflows/scan.yml` (GitHub sometimes needs one after a repo's first workflows).
 - 2026-12-02 GitHub's cron never fired (0 scheduled runs in 9 hours; all 23 scans were push-triggered). Added `ticker.yml` + `tick.py`: a job that dispatches scan/record/report at their UTC times and restarts itself every ~5h45m. Cron lines kept (scan moved to :09) in case GitHub's scheduler starts working. Check `ticker` is running at the start of every session.
 - 2026-12-02 N2, N6 killed; N5 blocked until Phase 5 (combo RFQ quoting needs an API key, a private websocket and a ~200 ms response from an always-on server; retail maker eligibility unconfirmed). Research queue status: N1 running (two weeks of hourly checks), N2/N3/N6/N7/N8 killed, N4 folded into N1, N5 blocked, N9 needs paper fills, N10 forward test running.
+
+- 2026-12-02 P5.1 and P5.4 done: Justin's key is in repo secrets and works (account reads return 200; nothing about the account is printed because logs are public). The websocket gives full books and every trade with the aggressor side. `pmus_ws.py` now records it alongside every game recording (first live use: KC@LA Thursday). P5.2 lead-lag re-measure follows that game. Next: switch paper-bot fill detection to real trade prints (replaces the slow `sharesTraded` polling).
