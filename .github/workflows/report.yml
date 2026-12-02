@@ -24,6 +24,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add reports/
           git commit -m "weekly report $(date -u +%G-W%V)" || echo "nothing to save"
-          git pull --rebase -q && git push -q
+          git pull --rebase -X theirs -q && git push -q
           N=$(gh issue list --label alerts --state open --json number --jq '.[0].number')
           [ -n "$N" ] && gh issue comment "$N" --body "Weekly report: reports/$(date -u +%G-W%V).md" || true

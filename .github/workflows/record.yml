@@ -49,4 +49,4 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add out/live_summary.json rec/*_report.txt || true
           git commit -m "recording ${LEAGUE} ${DATE}" || echo "nothing to save"
-          git pull --rebase -q && git push -q
+          git pull --rebase -X theirs -q && git push -q

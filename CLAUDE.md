@@ -10,4 +10,4 @@
 
 Quick checks: `python scan_nfl.py`, `python derivs.py`, `python signals.py`, `python paper_maker.py` each run in under two minutes and print a summary.
 
-Local runs write to `out/`, which the hourly job also commits. Before committing, run `git checkout -- out/` so only the job's results are saved.
+Local runs write to `out/`, which the hourly job also commits. Before committing, run `git checkout -- out/ && git clean -fdq out/` so only the job's results are saved. The jobs rebase with `-X theirs`, so their results win any conflict in `out/`.
