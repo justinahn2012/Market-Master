@@ -9,6 +9,7 @@ Writes out/derivs.json.  Read-only.
 """
 import json, os, re, time
 import numpy as np, pandas as pd, requests
+from scipy.stats import norm
 import scan_nfl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -138,11 +139,41 @@ def run(margin=0.03, session=None, scan=None):
         w, inf = market_weights(H, O[O.game == game], -fits[game]['home_spread'], fits[game]['total'])
         if w is not None: W[game] = w; info[game] = inf
     D = D[D.game.isin(W)].copy()
-    def pr(r):
+    E = json.load(open(os.path.join(HERE, 'data', 'deriv_model.json')))['families']
+    VALID = {'1h spread', '1h total', '1h away points', '1h home points', 'fg away points', 'fg home points', '2q total', '4q total (regulation)'}
+    TOT = {'1h': '1h total', '1q': '1q total', '2q': '2q total', '3q': '3q total', '4q': '4q total (regulation)', '2h': '2h total (incl. OT)'}
+
+    def family(r):
+        if r.what == 'total_gt': return TOT.get(r.period)
+        if r.what in ('away_gt', 'home_gt') and r.period in ('fg', '1h'): return f"{r.period} {'away' if r.what == 'away_gt' else 'home'} points"
+        if r.what in ('margin_gt', 'away_win', 'home_win', 'draw') and r.period in ('1h', '1q'): return f'{r.period} spread'
+        return None
+
+    def engine(r):
+        """normal approximation validated in docs/MODEL.md; inputs are the game's market-implied spread and total"""
+        fam = family(r)
+        if fam is None or fam not in E: return np.nan, None
+        f = fits[r.game]; s, t = -f['home_spread'], f['total']; m = E[fam]
+        mu = m['b'][0] + m['b'][1] * s + m['b'][2] * t
+        sd = m['sd'] if 'sd' in m else m['c'] * np.sqrt(max(mu, 1))
+        if r.what == 'away_win': p = 1 - norm.cdf((0.5 - mu) / sd)
+        elif r.what == 'home_win': p = norm.cdf((-0.5 - mu) / sd)
+        elif r.what == 'draw': p = norm.cdf((0.5 - mu) / sd) - norm.cdf((-0.5 - mu) / sd)
+        else: p = 1 - norm.cdf((r.x - mu) / sd)
+        return float(p), fam
+
+    def hist(r):
         w = W[r.game]; u, v = H.us[r.period], H.them[r.period]
         hit = {'margin_gt': (u - v) > r.x, 'total_gt': (u + v) > r.x, 'away_gt': u > r.x, 'home_gt': v > r.x, 'away_win': u > v, 'home_win': v > u, 'draw': u == v}[r.what]
         return float((w * hit).sum())
-    D['raw'] = [pr(r) for r in D.itertuples()]
+    ev = [engine(r) for r in D.itertuples()]
+    D['engine'] = [e[0] for e in ev]; D['family'] = [e[1] for e in ev]
+    D['history'] = [hist(r) for r in D.itertuples()]
+    # fair = average of the two models (each misses tight quotes by ~2c, in opposite directions; the average by ~1.7c)
+    D['raw'] = np.where(D.engine.notna(), (D.engine + D.history) / 2, D.history)
+    # P2.3 uncertainty per rung: half the disagreement between the models plus 1c, never below 1.5c
+    D['unc'] = np.maximum(0.015, np.where(D.engine.notna(), (D.engine - D.history).abs() / 2, 0.02) + 0.01)
+    D['validated'] = D.family.isin(VALID) & D.what.isin(['margin_gt', 'total_gt', 'away_gt', 'home_gt'])
     D['neff'] = D.game.map(lambda g: info[g]['neff'])
     D['width'] = D.ask - D.bid; D['mid'] = (D.bid + D.ask) / 2
     tight = (D.width <= 0.021) & D.mid.between(0.04, 0.96)
@@ -164,8 +195,11 @@ def run(margin=0.03, session=None, scan=None):
     fee = lambda p, f: f * p * (1 - p)
     D['take_buy'] = D.fair - D.ask - fee(D.ask, D.fee); D['take_sell'] = D.bid - D.fair - fee(D.bid, D.fee)
     D['take_edge'] = D[['take_buy', 'take_sell']].max(axis=1)
-    D['post_bid'] = np.where(D.fair - margin > D.bid.fillna(0) + D.tick * 0.999, np.floor((D.fair - margin) / D.tick + 1e-9) * D.tick, np.nan)
-    D['post_ask'] = np.where(D.fair + margin < D.ask.fillna(1) - D.tick * 0.999, np.ceil((D.fair + margin) / D.tick - 1e-9) * D.tick, np.nan)
+    D['unc'] = np.where(D.anchored, np.minimum(D.unc, 0.015), D.unc)          # a tight quote on the same ladder pins it down
+    D['flag'] = D.validated & (D.take_edge > np.maximum(0.02, D.unc))
+    mg = np.maximum(margin, 2 * D.unc)
+    D['post_bid'] = np.where(D.fair - mg > D.bid.fillna(0) + D.tick * 0.999, np.floor((D.fair - mg) / D.tick + 1e-9) * D.tick, np.nan)
+    D['post_ask'] = np.where(D.fair + mg < D.ask.fillna(1) - D.tick * 0.999, np.ceil((D.fair + mg) / D.tick - 1e-9) * D.tick, np.nan)
     return D, L, info
 
 
@@ -181,9 +215,10 @@ if __name__ == '__main__':
         print('model vs the %d tight Polymarket US derivative quotes: mean abs error %.4f, bias %+.4f' % (len(L), (L.raw - L.mid).abs().mean(), (L.raw - L.mid).mean()))
         print(L[['game', 'ladder', 'mid', 'raw']].round(3).to_string(index=False))
     print('\nby family:'); print(D.groupby('fam').agg(rungs=('slug', 'size'), width=('width', 'median'), take_2c=('take_edge', lambda x: (x > 0.02).sum()), take_5c=('take_edge', lambda x: (x > 0.05).sum()), post=('post_bid', lambda x: x.notna().sum())).round(3).to_string())
-    ok = (D.neff >= 80) & ~D.period.eq('2h')
-    T = D[(D.take_edge > 0.02) & ok].sort_values('take_edge', ascending=False)
-    print(f'\nTAKE candidates (model edge > 2c after fee; 2nd-half markets and thin-history games excluded): {len(T)} | by game', T.game.value_counts().to_dict())
-    print(T[['game', 'label', 'bid', 'ask', 'fair', 'anchored', 'neff', 'take_edge']].head(25).round(3).to_string(index=False))
+    T = D[D.flag].sort_values('take_edge', ascending=False)
+    print(f'\nTAKE flags (validated family, edge after fee > max(2c, model uncertainty)): {len(T)} | by game', T.game.value_counts().to_dict())
+    print(T[['game', 'label', 'bid', 'ask', 'fair', 'engine', 'history', 'unc', 'take_edge']].head(25).round(3).to_string(index=False))
+    print('uncertainty per rung: median %.3f, 90th pct %.3f' % (D.unc.median(), D.unc.quantile(.9)))
+    print('validated rungs:', int(D.validated.sum()), 'of', len(D), '| engine vs history model, mean abs difference: %.4f' % (D.engine - D.history).abs().mean())
     js = dict(stamp=time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), info=info, rows=json.loads(D.drop(columns=['fam']).round(4).to_json(orient='records')))
     json.dump(js, open(os.path.join(HERE, 'out', 'derivs.json'), 'w'))

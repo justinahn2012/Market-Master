@@ -60,7 +60,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
   <div class="card scroll" id="post"></div>
 
   <h2>Halves, quarters and team totals</h2>
-  <p class="sub">Priced with the score-distribution model, tuned to match each game's full-game prices. Books here are wide; listed quotes beat the model by 2¢+ after the fee.</p>
+  <p class="sub">Fair value is the average of two models (a normal curve and a history-weighted model), checked on 2021–2025. Listed only if the edge after fee beats the models' own uncertainty; validated market types only.</p>
   <div class="card scroll" id="deriv"></div>
 
   <h2>Paper bot</h2>
@@ -105,10 +105,10 @@ async function get(name){ if(window.__DATA__&&window.__DATA__[name]) return wind
   const drawPost=()=>{ const g=$('gsel').value; const P=post.filter(r=>!g||r.game===g).sort((a,b)=>Math.abs(a.fair-0.5)-Math.abs(b.fair-0.5)).slice(0,40);
     table('post',['Game','Rung','Bid','Ask','Fair','Post bid','Post ask','Fair from'],P.map(r=>[gname(r.game),rung(r),c(r.bid),c(r.ask),c(r.fair),c(r.post_bid),c(r.post_ask),r.fair_src==='quotes'?'other exchanges':'model']),'No wide books right now.'); };
   $('gsel').onchange=drawPost; drawPost();
-  const DR=(der?der.rows:[]).filter(r=>r.take_edge>0.02&&r.neff>=80&&r.period!=='2h').sort((a,b)=>b.take_edge-a.take_edge);
+  const DR=(der?der.rows:[]).filter(r=>r.flag).sort((a,b)=>b.take_edge-a.take_edge);
   const nPost=(der?der.rows:[]).filter(r=>r.post_bid!=null||r.post_ask!=null).length;
   table('deriv',['Game','Market','Bid','Ask','Fair','Edge after fee'],DR.slice(0,25).map(r=>[gname(r.game),esc(r.label),c(r.bid),c(r.ask),c(r.fair),c(r.take_edge)]),
-    der?(der.rows.length+' markets priced, none beat the model by 2¢ after the fee. '+nPost+' have room to post orders 3¢ from fair.'):'Not run yet.');
+    der?(der.rows.length+' markets priced, none beat the models\' uncertainty after the fee. '+nPost+' have room to post orders.'):'Not run yet.');
   const O=paper?paper.orders||[]:[]; const F=O.filter(o=>o.status==='filled');
   table('paper',['Game','Rung','Order','Price','Fair at fill','Fair latest','Edge now'],F.slice(-30).reverse().map(o=>{const sg=o.action==='bid'?1:-1;return [gname(o.game),rung(o),o.action==='bid'?'Buy':'Sell',c(o.price),c(o.fair_at_fill),c(o.fair_last),c(sg*(o.fair_last-o.price))];}),
     (ps.posted?ps.open+' paper orders resting, none filled yet.':'Paper bot has not run yet.'));

@@ -27,6 +27,11 @@ Read this before testing anything. It lists what has already been tested, with s
 - **Taker mispricings on first-half, quarter and team-total markets.** 3,024 rungs priced with the distribution model: 3 beat the model by 2¢+ after the fee, all in one lopsided game where the model has the least history.
 - **College basketball "huge edges" in price history.** An artifact. In thin games the recorded price collapses toward 50¢ when the order book empties at tip-off. The effect is zero in the top fifth of games by volume.
 
+## 2b. Model validation (2026-12-01)
+
+- History-weighted (similar-games) distributions are too noisy for half, quarter and team-total markets; a normal curve with a mean linear in spread and total scores better out of sample. Neither matches live tight quotes better than about 2c; their average does about 1.7c. Model uncertainty is therefore about the size of any taker "edge" on these markets. See docs/MODEL.md.
+- First-quarter markets and the third-quarter total are badly fit by both (lumpy scoring). Not quoted.
+
 ## 3. Where the room is
 
 - Polymarket US moneylines are tight (about 1¢, often 0.25¢) and deep.
