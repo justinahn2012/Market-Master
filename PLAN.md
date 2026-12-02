@@ -84,7 +84,7 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 - [ ] **P3.2 Better fill detection.** Poll resting rungs every 5 minutes on game day. Keep the strict rule (the market must have traded at or through our price).
 - [ ] **P3.3 Measure what matters.** For every paper fill store fair value at fill, at +5, +30 and +60 minutes, at kickoff, and the settlement result. Report average edge at kickoff by family, hours-to-kickoff, book width, and how the fair value was built.
 - [ ] **P3.4 Adverse-selection test.** Compare fair-value drift after our fills with drift at the same moments on rungs where we were not filled. If fills are followed by moves against us larger than the margin, the quotes are being picked off.
-- [ ] **P3.5 Inventory.** Add per-game net exposure in points of spread and total, and skew quotes to flatten it.
+- [ ] **P3.5 Inventory.** Add per-game net exposure in points of spread and total, and skew quotes to flatten it. *(N2 result: hedging derivative fills with full-game markets removes only ~21% of risk. Use per-rung and per-game size caps and spread across games instead.)*
 - [ ] **Gate A (decide to continue):** at least 300 paper fills; average edge at kickoff at least +1¢ after rebate; 90% interval above zero; no family with significantly negative edge still being quoted. If it fails, stop the bot work and move effort to section 5.
 
 ### Phase 4: signals (parallel, low effort)
