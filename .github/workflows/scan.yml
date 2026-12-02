@@ -2,7 +2,7 @@ name: scan
 # Hourly: rebuild fair values, signals and the paper bot, then save the results the dashboard reads.
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '9 * * * *'
     - cron: '27,47 13-17 * * 0'   # Sunday mornings (8am-1pm ET): every 20 minutes before the early games
   workflow_dispatch:
   push:
