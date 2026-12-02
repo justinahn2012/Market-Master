@@ -35,7 +35,7 @@ jobs:
       - name: Analyze
         if: always()
         run: |
-          for f in rec/*.jsonl; do python analyze.py "$f" | tee "${f%.jsonl}_report.txt"; done
+          for f in rec/*.jsonl; do (python analyze.py "$f"; python analyze_rungs.py "$f") | tee "${f%.jsonl}_report.txt"; done
       - name: Keep the raw recording
         if: always()
         uses: actions/upload-artifact@v4

@@ -5,7 +5,7 @@ FEE = {'intl': 0.05, 'kalshi': 0.07, 'us': 0.11}
 
 def load(path):
     rows = [json.loads(l) for l in open(path)]
-    q = pd.DataFrame([r for r in rows if r['v'] in ('intl', 'kalshi', 'us')])
+    q = pd.DataFrame([r for r in rows if r['v'] in ('intl', 'kalshi', 'us') and r.get('k', 'ml') == 'ml'])   # moneylines; rungs: analyze_rungs.py
     sc = pd.DataFrame([r for r in rows if r['v'] == 'score'])
     return q, sc
 

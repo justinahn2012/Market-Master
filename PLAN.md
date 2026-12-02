@@ -61,8 +61,8 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 
 ### Phase 1: data foundation (this week, runs unattended after setup)
 
-- [ ] **P1.1 Record more than moneylines.** Add the main spread, main total and two neighbours each side to `recorder.py` for NFL, using Kalshi `/markets/orderbooks` and the Polymarket US multi-slug call.
-- [ ] **P1.2 Keep depth.** Store the top three price levels with sizes on each side, not just the best quote.
+- [x] **P1.1 Record more than moneylines.** Add the main spread, main total and two neighbours each side to `recorder.py` for NFL, using Kalshi `/markets/orderbooks` and the Polymarket US multi-slug call.
+- [x] **P1.2 Keep depth.** Store the top three price levels with sizes on each side, not just the best quote.
 - [ ] **P1.3 Record every NFL window through the end of the season, and one NBA slate a night** (cheap, large sample). Store recordings as compressed release assets or workflow artifacts, never in git history.
 - [ ] **P1.4 Volume timeline.** Hourly, log `sharesTraded` for a fixed panel of about 150 rungs per game (near the main line, all families). This answers the single most important open question: how much volume arrives before kickoff.
   *Done when:* one full Sunday is captured and a chart shows cumulative volume by hours-to-kickoff for each family.
@@ -181,3 +181,7 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 - 2026-12-01 Polymarket US quote calls (`/bbo`) allow about 5 calls then a ~10 s lockout. `pmus.py` paces them at one per 2.1 s. The paper bot is capped at 40 resting orders to stay inside the hourly budget.
 - 2026-12-01 P1.4 started: `volume_panel.py` samples 15 fixed rungs per game each hour into `out/volume/`.
 - 2026-12-01 N8 killed (see HYPOTHESES). N1 first snapshot: no incoherence; `coherence.py` now runs hourly to collect two weeks.
+- 2026-12-01 P1.1/P1.2: recorder now tracks, for NFL, the moneyline plus the 5 spread and 5 total rungs nearest 50c on all three exchanges (349 instruments on a 12-game Sunday), with top-3 depth. Shared keys (`ml`, `sp:<side>:<k>`, `tot:<k>`) are oriented the same on every exchange. Kalshi kept up at 1 call/s with no rate-limit errors. `analyze_rungs.py` added; record workflow runs it.
+- 2026-12-01 First rung snapshot (Sunday games, pregame): near the main line Polymarket US is tight (spreads 0.5c, totals 1.5c median) and within 0.3c of the other exchanges. Room to rest an order 1.5c from fair: 4% of spread snapshots, 15% of total snapshots. The wide books are further from the main line.
+- Bug found: Polymarket US multi-slug calls return 20 markets by default; `limit=100` needed. The 2026-12-01 college basketball probe saw only about half its games because of this.
+- Bug found: ESPN scoreboard defaults to the previous week; recorder now passes the date.
