@@ -25,5 +25,5 @@ jobs:
           git add reports/
           git commit -m "weekly report $(date -u +%G-W%V)" || echo "nothing to save"
           git pull --rebase -X theirs -q && git push -q
-          N=$(gh issue list --label alerts --state open --json number --jq '.[0].number')
+          N=$(cat out/alerts_issue 2>/dev/null || gh issue list --state open --search "Market-Master alerts in:title" --json number --jq '.[0].number // empty')
           [ -n "$N" ] && gh issue comment "$N" --body "Weekly report: reports/$(date -u +%G-W%V).md" || true

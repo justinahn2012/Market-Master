@@ -40,6 +40,7 @@ jobs:
         run: python coherence.py
         continue-on-error: true
       - name: Alerts
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           FAILED: >-
@@ -49,12 +50,12 @@ jobs:
         run: |
           python alerts.py
           if [ -f out/alert_message.md ]; then
-            N=$(gh issue list --label alerts --state open --json number --jq '.[0].number')
+            N=$(cat out/alerts_issue 2>/dev/null || gh issue list --state open --search "Market-Master alerts in:title" --json number --jq '.[0].number // empty')
             if [ -z "$N" ]; then
-              gh label create alerts --color D93F0B 2>/dev/null || true
-              gh issue create --title "Market-Master alerts" --label alerts --body "Alerts from the hourly scan. Watch this repo in the GitHub app to get them on your phone."
-              N=$(gh issue list --label alerts --state open --json number --jq '.[0].number')
+              URL=$(gh issue create --title "Market-Master alerts" --body "Alerts from the hourly scan. Watch this repo in the GitHub app to get them on your phone.")
+              N=${URL##*/}
             fi
+            echo "$N" > out/alerts_issue
             gh issue comment "$N" --body-file out/alert_message.md
             rm out/alert_message.md
           fi
@@ -62,6 +63,6 @@ jobs:
         run: |
           git config user.name "edge-monitor"
           git config user.email "actions@users.noreply.github.com"
-          git add out/*.json out/*.csv out/volume/*.csv data/games.csv
+          git add out/*.json out/*.csv out/volume/*.csv out/alerts_issue data/games.csv
           git commit -m "scan $(date -u +%FT%H:%MZ)" || echo "nothing to save"
           git pull --rebase -X theirs -q && git push -q
