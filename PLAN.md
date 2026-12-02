@@ -56,7 +56,7 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 - [ ] **P0.2 If an exchange blocks GitHub's servers,** move the pollers to a Cloudflare Worker on a cron trigger (Justin already deploys there) writing to the repo through the GitHub API, or to a $5 server. Decide by measuring, not guessing.
 - [ ] **P0.3 Dashboard live.** Needs Justin: Settings → Pages → branch `main`, folder `/`. Then confirm `https://justinahn2012.github.io/Market-Master/` loads on a phone and shows the latest stamp.
 - [ ] **P0.4 Thursday test.** After the Thursday-night `record` run: download the recording artifact, confirm all three exchanges logged and `out/live_summary.json` gained a row.
-- [ ] **P0.5 Tests.** Add `tests/` with pytest for: slug parsing and orientation for every market family (the most likely place for a sign error), the fee formula, `tilted` hitting its targets, and the paper bot's fill rule. Add a `ci.yml` that runs them on push.
+- [x] **P0.5 Tests.** Add `tests/` with pytest for: slug parsing and orientation for every market family (the most likely place for a sign error), the fee formula, `tilted` hitting its targets, and the paper bot's fill rule. Add a `ci.yml` that runs them on push.
   *Done when:* CI is green and a deliberately flipped sign makes it red.
 
 ### Phase 1: data foundation (this week, runs unattended after setup)
@@ -173,3 +173,7 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 - [ ] Confirm which exchanges and contract types his account may trade.
 - [ ] Decide on a paid odds feed for C2.
 - [ ] The written "go live" and the dollar cap (Phase 6).
+
+## Progress log
+
+- 2026-12-01 P0.5: 20 tests in `tests/test_core.py` (fees, re-weighting, fill rule, slug orientation for full-game and derivative markets, history consistency). Flipping the spread sign in either parser turns CI red. `ci.yml` runs them on every push.

@@ -30,6 +30,13 @@ def bbo(s, slug):
         time.sleep(2.5)
     return None
 
+def is_filled(od, q):
+    """Strict paper fill: the market traded since we posted, at a price at or through ours."""
+    if not q or q.get('last') is None or q['traded'] <= od['traded_at_post'] + 1e-9: return False
+    if od['action'] == 'bid': return q['last'] <= od['price'] + 1e-9
+    return q['last'] >= od['price'] - 1e-9
+
+
 def cycle():
     s = requests.Session(); now = time.time()
     st = json.load(open(STATE)) if os.path.exists(STATE) else dict(orders=[], log=[])
@@ -45,7 +52,7 @@ def cycle():
             continue
         if od['status'] != 'open': continue
         q = bbo(s, od['slug']); time.sleep(0.6)
-        if q and q['traded'] > od['traded_at_post'] + 1e-9 and q['last'] is not None and ((od['action'] == 'bid' and q['last'] <= od['price'] + 1e-9) or (od['action'] == 'ask' and q['last'] >= od['price'] - 1e-9)):
+        if is_filled(od, q):
             od.update(status='filled', t_fill=now, fill_size=min(SIZE, q['traded'] - od['traded_at_post']), fair_at_fill=fair if fair is not None else od['fair_at_post'], fair_last=fair if fair is not None else od['fair_at_post'])
             continue
         if q: od['traded_seen'] = q['traded']
