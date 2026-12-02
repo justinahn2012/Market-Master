@@ -45,7 +45,7 @@ Read this before testing anything. It lists what has already been tested, with s
 - **Polymarket US**, public data at `gateway.polymarket.us/v1`: **every public endpoint is cached for 30 seconds** (`Cache-Control: public, max-age=30`; the `Age` header says how old the snapshot is). `/markets/{slug}/bbo` and `/book` are rate limited at roughly a few requests per second; `/markets?slug=a&slug=b…` returns many quotes in one call. Real-time data and trading need an account API key (`api.polymarket.us`). Each market carries `feeCoefficient` (0.11 seen on 2026-12-01) and `orderPriceMinTickSize`. Published fee schedules changed several times in 2026; read the live field.
 - **Kalshi**, `api.elections.kalshi.com/trade-api/v2`: `/markets` list quotes **lag the real book by many seconds**; use `/markets/orderbooks?tickers=a&tickers=b` (best YES bid is the last entry of `yes_dollars`; YES ask is 1 − last `no_dollars` price). Taker fee 0.07·p·(1−p); NFL series also charge makers 0.0175·p·(1−p). Unauthenticated rate limit is a shared token bucket: expect 429s and back off. Sports contracts are not offered in every US state.
 - **Slug conventions (Polymarket US):** `aec-` moneyline (quote is the away team), `asc-…-neg-7pt5` = away −7.5, `asc-…-pos-7pt5` = away +7.5, `tsc-…-total-44pt5` = over 44.5, `tsc-…-tt-dal-20pt5` team total, period tags `1h 2h 1q 2q 3q 4q`, `atc-…-winner-1q-draw` three-way.
-- Whether second-half markets include overtime has **not** been verified. They are excluded from flags until the contract terms are read.
+- Overtime (from market descriptions, 2026-12-01): second-half markets and full-game team totals include it; quarter markets exclude it.
 
 ## 5. Mistakes already made once
 

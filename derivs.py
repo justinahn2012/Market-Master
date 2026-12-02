@@ -140,7 +140,8 @@ def run(margin=0.03, session=None, scan=None):
         if w is not None: W[game] = w; info[game] = inf
     D = D[D.game.isin(W)].copy()
     E = json.load(open(os.path.join(HERE, 'data', 'deriv_model.json')))['families']
-    VALID = {'1h spread', '1h total', '1h away points', '1h home points', 'fg away points', 'fg home points', '2q total', '4q total (regulation)'}
+    VALID = {'1h spread', '1h total', '1h away points', '1h home points', 'fg away points', 'fg home points', '2q total', '4q total (regulation)', '2h total (incl. OT)'}
+    # settlement (from each market's own description, checked 2026-12-01): second half and full-game team totals include overtime; quarters do not
     TOT = {'1h': '1h total', '1q': '1q total', '2q': '2q total', '3q': '3q total', '4q': '4q total (regulation)', '2h': '2h total (incl. OT)'}
 
     def family(r):

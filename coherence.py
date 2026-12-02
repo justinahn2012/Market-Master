@@ -6,7 +6,7 @@ Scenario book: every past NFL game since 2015 (both orientations), by quarter. E
 to maximise the WORST payoff across scenarios, with total units capped at 1.
   worst > 0   -> near-arbitrage over everything that has happened in ten seasons
   else        -> best expected value under the game's market-matched weights, at a worst case no lower than -1c, as a second check
-Second-half and fourth-quarter markets are excluded until the overtime rule is confirmed.
+Overtime: second-half and team-total markets include it, quarter markets do not (matches History).
 Writes out/coherence.json.  Read-only.
 """
 import json, os, time
@@ -64,7 +64,7 @@ def run(scan_rows=None, D=None, info=None):
         R = []
         for r in O[O.game == game].to_dict('records'):
             R.append(dict(src='full', kind=r['kind'], side=r['side'], k=r['k'], label=f"{r['kind']} {r['side']} {r['k']}", bid=r['bid'], ask=r['ask'], fee=r['fee']))
-        for r in D[(D.game == game) & ~D.period.isin(['2h', '4q'])].to_dict('records'):
+        for r in D[D.game == game].to_dict('records'):    # 2h includes OT, quarters exclude it; History matches both
             R.append(dict(src='deriv', period=r['period'], what=r['what'], x=r['x'], label=r['label'], bid=r['bid'], ask=r['ask'], fee=r['fee']))
         R = [r for r in R if not (pd.isna(r['bid']) and pd.isna(r['ask']))]
         Hm = np.column_stack([hits(H, r) for r in R])
