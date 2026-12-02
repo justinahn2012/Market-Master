@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scan_nfl.py', 'derivs.py', 'signals.py', 'paper_maker.py', '.github/workflows/scan.yml']
+    paths: ['scan_nfl.py', 'derivs.py', 'signals.py', 'paper_maker.py', 'volume_panel.py', 'coherence.py', 'pmus.py', '.github/workflows/scan.yml']
 permissions:
   contents: write
 concurrency: scan
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,10 +27,14 @@ jobs:
         continue-on-error: true
       - run: python paper_maker.py
         continue-on-error: true
+      - run: python volume_panel.py
+        continue-on-error: true
+      - run: python coherence.py
+        continue-on-error: true
       - name: Save results
         run: |
           git config user.name "edge-monitor"
           git config user.email "actions@users.noreply.github.com"
-          git add out/*.json data/games.csv
+          git add out/*.json out/volume/*.csv data/games.csv
           git commit -m "scan $(date -u +%FT%H:%MZ)" || echo "nothing to save"
           git pull --rebase -q && git push -q

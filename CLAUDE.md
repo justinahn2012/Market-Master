@@ -9,3 +9,5 @@
 7. Justin reads on a phone. Report in plain words: what changed, what the numbers were, what is needed from him.
 
 Quick checks: `python scan_nfl.py`, `python derivs.py`, `python signals.py`, `python paper_maker.py` each run in under two minutes and print a summary.
+
+Local runs write to `out/`, which the hourly job also commits. Before committing, run `git checkout -- out/` so only the job's results are saved.

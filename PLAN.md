@@ -50,7 +50,7 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 
 ### Phase 0: make it run by itself (first session, about an hour)
 
-- [ ] **P0.1 Confirm the hourly scan runs on GitHub.** Check `gh api repos/justinahn2012/Market-Master/actions/runs`. Open the first `scan` run's log.
+- [x] **P0.1 Confirm the hourly scan runs on GitHub.** Check `gh api repos/justinahn2012/Market-Master/actions/runs`. Open the first `scan` run's log.
   Likely failures: an exchange refusing GitHub's addresses (look for 403/429), or a push race. Fix and re-run.
   *Done when:* three consecutive hourly runs commit fresh `out/*.json`.
 - [ ] **P0.2 If an exchange blocks GitHub's servers,** move the pollers to a Cloudflare Worker on a cron trigger (Justin already deploys there) writing to the repo through the GitHub API, or to a $5 server. Decide by measuring, not guessing.
@@ -177,3 +177,7 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 ## Progress log
 
 - 2026-12-01 P0.5: 20 tests in `tests/test_core.py` (fees, re-weighting, fill rule, slug orientation for full-game and derivative markets, history consistency). Flipping the spread sign in either parser turns CI red. `ci.yml` runs them on every push.
+- 2026-12-01 P0.1: first `scan` run on GitHub succeeded in 4.5 minutes (all steps, results committed). No exchange blocks GitHub's servers, so P0.2 is not needed.
+- 2026-12-01 Polymarket US quote calls (`/bbo`) allow about 5 calls then a ~10 s lockout. `pmus.py` paces them at one per 2.1 s. The paper bot is capped at 40 resting orders to stay inside the hourly budget.
+- 2026-12-01 P1.4 started: `volume_panel.py` samples 15 fixed rungs per game each hour into `out/volume/`.
+- 2026-12-01 N8 killed (see HYPOTHESES). N1 first snapshot: no incoherence; `coherence.py` now runs hourly to collect two weeks.

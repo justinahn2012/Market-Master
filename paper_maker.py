@@ -17,18 +17,12 @@ import scan_nfl
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, 'out', 'paper.json')
 SIZE = 100            # shares per paper order
-MAX_OPEN = 60         # cap on resting paper orders (each one costs a quote lookup per cycle)
+MAX_OPEN = 40         # cap on resting paper orders (each one costs a quote lookup per cycle)
 MARGIN = {'quotes': 0.015, 'model': 0.025}   # required distance from fair, by how the fair value was built
 REBATE = 0.0125
 
-def bbo(s, slug):
-    for _ in range(3):
-        r = s.get(f'{scan_nfl.PUS}/markets/{slug}/bbo', timeout=8)
-        if r.status_code == 200:
-            d = r.json()['marketData']; f = lambda k: float(d[k]['value']) if d.get(k) and d[k].get('value') not in (None, '') else None
-            return dict(traded=float(d.get('sharesTraded') or 0), last=f('lastTradePx'), bid=f('bestBid'), ask=f('bestAsk'))
-        time.sleep(2.5)
-    return None
+from pmus import bbo
+
 
 def is_filled(od, q):
     """Strict paper fill: the market traded since we posted, at a price at or through ours."""
@@ -51,7 +45,7 @@ def cycle():
             if fair is not None and now < start(od['game']): od['fair_last'] = fair      # frozen at kickoff = closing value
             continue
         if od['status'] != 'open': continue
-        q = bbo(s, od['slug']); time.sleep(0.6)
+        q = bbo(s, od['slug'])
         if is_filled(od, q):
             od.update(status='filled', t_fill=now, fill_size=min(SIZE, q['traded'] - od['traded_at_post']), fair_at_fill=fair if fair is not None else od['fair_at_post'], fair_last=fair if fair is not None else od['fair_at_post'])
             continue
@@ -76,7 +70,7 @@ def cycle():
             inside = (action == 'bid' and (pd.isna(r.bid) or px > r.bid + 1e-9) and (pd.isna(r.ask) or px < r.ask - 1e-9)) or \
                      (action == 'ask' and (pd.isna(r.ask) or px < r.ask - 1e-9) and (pd.isna(r.bid) or px > r.bid + 1e-9))
             if not inside or not (0.02 < px < 0.98): continue
-            q = bbo(s, slug); time.sleep(0.6)
+            q = bbo(s, slug)
             if not q: continue
             st['orders'].append(dict(id=len(st['orders']) + 1, slug=slug, game=r.game, kind=r.kind, side=r.side, k=int(r.k), action=action, price=round(float(px), 4),
                                      fair_at_post=round(float(r.fair), 4), fair_src=r.fair_src, book_bid=None if pd.isna(r.bid) else float(r.bid), book_ask=None if pd.isna(r.ask) else float(r.ask),
