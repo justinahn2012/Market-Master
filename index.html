@@ -67,6 +67,14 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
   <p class="sub">Pretend orders only. A paper order counts as filled only if the real market later traded at or through its price.</p>
   <div class="card scroll" id="paper"></div>
 
+  <h2>Volume near the main line</h2>
+  <p class="sub">Shares traded on a fixed panel of Polymarket US markets per game, sampled hourly. Tells us whether resting orders could get filled.</p>
+  <div class="card scroll" id="vol"></div>
+
+  <h2>Cross-ladder consistency</h2>
+  <p class="sub">Best portfolio across all of a game's markets, every outcome since 2015 as the scenarios. A positive worst case would be near-arbitrage.</p>
+  <div class="card scroll" id="coh"></div>
+
   <h2>Live recordings</h2>
   <p class="sub">Second-by-second comparison of Polymarket and Kalshi during games.</p>
   <div class="card scroll" id="live"></div>
@@ -85,7 +93,7 @@ function badge(level){ const m={strong:['var(--crit)','▲ Strong'],watch:['var(
 async function get(name){ if(window.__DATA__&&window.__DATA__[name]) return window.__DATA__[name];
   try{ const r=await fetch('out/'+name+'.json?'+Date.now()); if(r.ok) return await r.json(); }catch(e){} return null; }
 (async()=>{
-  const [scan,sig,paper,live,der]=await Promise.all(['nfl_scan','signals','paper','live_summary','derivs'].map(get));
+  const [scan,sig,paper,live,der,coh,vol]=await Promise.all(['nfl_scan','signals','paper','live_summary','derivs','coherence','volume_summary'].map(get));
   $('stamp').textContent=scan?'Updated '+scan.stamp:'No scan data yet';
   const rows=scan?scan.rows:[]; const take=rows.filter(r=>r.take_edge>0).sort((a,b)=>b.take_edge-a.take_edge);
   const post=rows.filter(r=>r.post_bid!=null||r.post_ask!=null);
@@ -112,6 +120,10 @@ async function get(name){ if(window.__DATA__&&window.__DATA__[name]) return wind
   const O=paper?paper.orders||[]:[]; const F=O.filter(o=>o.status==='filled');
   table('paper',['Game','Rung','Order','Price','Fair at fill','Fair latest','Edge now'],F.slice(-30).reverse().map(o=>{const sg=o.action==='bid'?1:-1;return [gname(o.game),rung(o),o.action==='bid'?'Buy':'Sell',c(o.price),c(o.fair_at_fill),c(o.fair_last),c(sg*(o.fair_last-o.price))];}),
     (ps.posted?ps.open+' paper orders resting, none filled yet.':'Paper bot has not run yet.'));
+  const VS=vol?vol.rows||[]:[];
+  table('vol',['Market','Rungs','Traded (median)','Last 24h (median)'],VS.map(r=>[esc(r.family),r.rungs,Math.round(r.traded).toLocaleString(),Math.round(r.last24).toLocaleString()]),'No volume samples yet.');
+  const CG=coh?coh.games||[]:[];
+  table('coh',['Game','Markets','Worst case','EV (worst ≥ −1¢)'],CG.map(g=>[gname(g.game),g.rungs,(g.worst_case*100).toFixed(2)+'¢',g.ev_at_floor!=null?(g.ev_at_floor*100).toFixed(2)+'¢':'–']),'Not run yet.');
   const L=live?live.sessions||[]:[];
   table('live',['Session','Live game-hours','Avg gap','Crossed ≥1¢','Crossed ≥2¢','Profitable after fees','Longest window'],L.map(s=>[esc(s.name),s.hours.toFixed(1),c(s.mean_abs_gap,2),(s.crossed_1c*100).toFixed(1)+'%',(s.crossed_2c*100).toFixed(2)+'%',(s.net_pos*100).toFixed(2)+'%',s.longest+'s']),'No recordings yet.');
 })();

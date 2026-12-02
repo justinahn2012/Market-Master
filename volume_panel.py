@@ -63,6 +63,17 @@ def main():
                 q = bbo(s, slug)
                 if not q: continue
                 w.writerow([int(now), g, fam, slug, round((st - now) / 3600, 2), q['traded'], q['oi'], q['bid'], q['ask']]); n += 1
+    # dashboard summary: per family, median shares traded and median added over the last 24h
+    try:
+        import glob as _g
+        V = pd.concat(pd.read_csv(f) for f in sorted(_g.glob(os.path.join(HERE, 'out', 'volume', '*.csv'))))
+        last = V.sort_values('t').groupby('slug').tail(1).set_index('slug')
+        old = V[V.t <= now - 86400].sort_values('t').groupby('slug').tail(1).set_index('slug').traded
+        last['last24'] = last.traded - old.reindex(last.index).fillna(V.sort_values('t').groupby('slug').head(1).set_index('slug').traded.reindex(last.index))
+        rows = [dict(family=f, rungs=int(len(d)), traded=float(d.traded.median()), last24=float(d.last24.median())) for f, d in last.groupby('family')]
+        json.dump(dict(stamp=time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), rows=rows), open(os.path.join(HERE, 'out', 'volume_summary.json'), 'w'))
+    except Exception as e:
+        print('summary failed:', e)
     print(f'{n} rungs sampled across {len(live)} games -> {os.path.relpath(path, HERE)}')
 
 

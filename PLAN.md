@@ -111,7 +111,7 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 
 ### Phase 7: operations
 
-- [ ] **P7.1** Weekly report committed to `reports/` every Tuesday: fills, edge, profit and loss, signal record, model calibration drift.
+- [x] **P7.1** Weekly report committed to `reports/` every Tuesday: fills, edge, profit and loss, signal record, model calibration drift.
 - [x] **P7.2** Alerts to Justin's phone for: a quote that beats the fee by 3¢+, a wind signal at 6h before kickoff, a workflow failing twice in a row, any risk limit hit.
 - [ ] **P7.3** Dashboard: add the volume timeline, paper and live profit curves, and model calibration.
 
@@ -196,3 +196,7 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 - 2026-12-01 N3 killed (market beats the reserving projection at every quarter end). Pregame total deserves ~97-99% credibility for remaining points.
 - 2026-12-01 P4.1a: windy unders weaker on independent ERA5 wind (55-56% at 15+ mph). New lead N10, rain: 58% / 67% unders at 2mm+ by era. Rain amounts added to the forecast log, dashboard and alerts; forward test on forecasts pre-registered.
 - 2026-12-01 N4 (volatility surface) folded into N1 for pregame: the coherence LP already checks every cross-ladder inconsistency with exact payoffs. A live version needs real-time data (Phase 5).
+- 2026-12-01 P7.1: `weekly_report.py` + `report.yml` (Tuesdays 15:10 UTC): paper fills and edge by market type, volume by family and share before kickoff, research ledger, needs-Justin list. Posted to the alerts issue.
+- 2026-12-01 P7.3 (partial): dashboard gains volume-near-the-main-line and cross-ladder consistency tables.
+- 2026-12-01 First volume sample: derivative rungs nearest 50c (1h spread/total/team totals, 1q total, full-game team totals) show 0 shares traded (median) five days out; full-game spreads 417, totals 37, moneylines ~20,000. C1 will say whether they trade closer to kickoff.
+- Day-ahead weather forecasts carry no edge (N10). P2.5 feature checklist: weather (wind, gusts, rain, direction not yet with field orientation) tested; rest days, travel, pace, coaching tendencies (key numbers: N7 killed), referees, altitude, surface, QB change **not tested**. The market's own lines already absorb most of these, so they are low priority until a fill-level edge exists.
