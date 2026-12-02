@@ -1,0 +1,35 @@
+name: phase5
+# Phase 5 read-only checks with the Polymarket US API key (repo secrets PMUS_KEY_ID, PMUS_SECRET).
+# Logs are public: the script prints only status codes, field names and public market data. No orders.
+on:
+  workflow_dispatch:
+    inputs:
+      seconds: { description: 'Seconds of websocket capture', default: '300' }
+  push:
+    branches: [main]
+    paths: ['phase5_check.py', 'pmus_auth.py', '.github/workflows/phase5.yml']
+permissions:
+  contents: write
+concurrency: phase5
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - run: pip install -r requirements.txt
+      - env:
+          PMUS_KEY_ID: ${{ secrets.PMUS_KEY_ID }}
+          PMUS_SECRET: ${{ secrets.PMUS_SECRET }}
+          WS_SECONDS: ${{ inputs.seconds || '300' }}
+        run: python phase5_check.py
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "edge-monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add out/phase5/
+          git commit -m "phase5 check $(date -u +%FT%H:%MZ)" || echo "nothing to save"
+          git pull --rebase -X theirs -q && git push -q

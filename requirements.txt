@@ -2,3 +2,5 @@ requests
 numpy
 pandas
 scipy
+pynacl
+websockets>=13

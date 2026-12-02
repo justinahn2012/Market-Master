@@ -103,3 +103,13 @@ def test_history_consistency():
     n = H.n
     assert np.allclose(H.us['fg'][:n], H.them['fg'][n:])      # mirrored copy
     assert np.allclose(H.s[:n], -H.s[n:])
+
+
+def test_pmus_auth_is_read_only(monkeypatch):
+    import base64, pytest, pmus_auth
+    monkeypatch.setenv('PMUS_KEY_ID', 'k'); monkeypatch.setenv('PMUS_SECRET', base64.b64encode(b'\x01' * 32).decode())
+    h = pmus_auth.headers('GET', '/v1/account/balances')
+    assert set(h) == {'X-PM-Access-Key', 'X-PM-Timestamp', 'X-PM-Signature'}
+    for m, p in (('POST', '/v1/orders'), ('GET', '/v1/order/preview'), ('DELETE', '/v1/orders/open')):
+        with pytest.raises(PermissionError):
+            pmus_auth.headers(m, p)
