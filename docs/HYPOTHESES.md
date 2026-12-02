@@ -22,3 +22,11 @@ Everything tested up to 2026-12-01 is summarised in `FINDINGS.md`.
 - Also checks whether the TRADE subscription gives public trade prints (would replace the slow `sharesTraded` polling for paper fills).
 - Logs are public, so only status codes and field names are printed.
 - **Result (2026-12-02 14:36 UTC):** key works; balances, open orders and positions all return 200 (P5.1, P5.4 pass). The websocket sends the full order book (many levels, quarter-cent ticks) and every trade with the aggressor side, on all 40 subscribed markets. In a quiet midweek window, 13 top-of-book changes: the public gateway showed only 1 of them (27 s later); the other 12 had already been overwritten before the gateway refreshed. The server closed the socket once after ~4 min (deploy), so recorders must reconnect. Lead-lag vs Kalshi still to be re-measured on a live game (P5.2).
+
+## N11 — ESPN win probability vs the market, in-game (logged 2026-12-02, before running)
+- Data: every settled Kalshi NFL game-winner market still listed (2026-09-27 onward, ~146 games), all trades with timestamps; ESPN per-play home win probability with play wallclock times.
+- Alignment (no lookahead): ESPN's number after play i is compared with the last Kalshi trade before play i+1 starts, when both are known.
+- H11a (accuracy): Brier score of ESPN vs Kalshi on the same moments, game-weighted (each game's average counts once), bootstrap by game. ESPN "wins" only if the 95% interval excludes zero.
+- H11b (trading): when ESPN and Kalshi differ by ≥5¢, buy the side ESPN favours at the Kalshi price + 1¢ half-spread + taker fee, one position per game at the first such moment. Profit per game, bootstrap by game; also 8¢ and 10¢ thresholds (3 tests, disclosed).
+- H11c (who moves first): does the Kalshi price move toward ESPN's number in the minutes after a disagreement, or does ESPN move toward Kalshi?
+- Prior: the market is probably at least as good as ESPN; ESPN's model is public and slow. Kill if H11a and H11b fail.
