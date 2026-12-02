@@ -1,0 +1,75 @@
+{
+ "utc": "20261202T1436Z",
+ "keys_present": true,
+ "account": {
+  "/v1/account/balances": {
+   "status": 200,
+   "fields": [
+    "balances"
+   ],
+   "error": null
+  },
+  "/v1/orders/open": {
+   "status": 200,
+   "fields": [
+    "orders"
+   ],
+   "error": null
+  },
+  "/v1/portfolio/positions": {
+   "status": 200,
+   "fields": [
+    "availablePositions",
+    "eof",
+    "nextCursor",
+    "positions"
+   ],
+   "error": null
+  }
+ },
+ "slugs": [
+  "aec-nfl-kc-lar-2026-12-03",
+  "aec-nfl-was-ten-2026-12-06",
+  "aec-nfl-gb-no-2026-12-06",
+  "aec-nfl-sf-nyg-2026-12-06",
+  "aec-nfl-jax-chi-2026-12-06",
+  "aec-nfl-lac-tb-2026-12-06",
+  "aec-nfl-det-atl-2026-12-06",
+  "aec-nfl-cin-cle-2026-12-06",
+  "aec-nfl-phi-ari-2026-12-06",
+  "aec-nfl-mia-den-2026-12-06",
+  "aec-nfl-buf-ne-2026-12-06",
+  "aec-nfl-car-min-2026-12-06",
+  "aec-nfl-hou-pit-2026-12-06",
+  "aec-nfl-dal-sea-2026-12-07",
+  "aec-nfl-min-ne-2026-12-10",
+  "aec-nfl-tb-bal-2026-12-13",
+  "aec-nfl-hou-was-2026-12-13",
+  "aec-nfl-atl-cle-2026-12-13",
+  "aec-nfl-den-nyj-2026-12-13",
+  "aec-nfl-chi-mia-2026-12-13",
+  "aec-nfl-ind-phi-2026-12-13",
+  "aec-nfl-no-car-2026-12-13",
+  "aec-nfl-ten-det-2026-12-13",
+  "aec-nfl-lac-lv-2026-12-13",
+  "aec-nfl-kc-cin-2026-12-13",
+  "aec-nfl-nyg-sea-2026-12-13",
+  "aec-nfl-lar-sf-2026-12-13",
+  "aec-nfl-buf-gb-2026-12-13",
+  "aec-nfl-pit-jax-2026-12-14",
+  "asc-nfl-ten-det-2026-12-13-pos-38pt5",
+  "asc-nfl-tb-bal-2026-12-13-pos-14pt5",
+  "asc-nfl-tb-bal-2026-12-13-neg-4pt5",
+  "asc-nfl-tb-bal-2026-12-13-neg-3pt5",
+  "asc-nfl-tb-bal-2026-12-13-neg-2pt5",
+  "tsc-nfl-det-atl-2026-12-06-total-54pt5",
+  "asc-nfl-tb-bal-2026-12-13-pos-5pt5",
+  "asc-nfl-tb-bal-2026-12-13-pos-6pt5",
+  "asc-nfl-tb-bal-2026-12-13-pos-7pt5",
+  "asc-nfl-nyg-sea-2026-12-13-pos-48pt5",
+  "asc-nfl-lar-sf-2026-12-13-neg-23pt5"
+ ],
+ "ws": {
+  "error": "ConnectionClosedOK: received 1001 (going away) server shutting down; then sent 1001 (going away) server shutting down"
+ }
+}
