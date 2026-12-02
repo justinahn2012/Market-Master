@@ -41,13 +41,15 @@ def main():
     sg = load('signals.json')
     if sg:
         for w in sg.get('wind', []):
-            if not w.get('outdoor') or w.get('wind') is None or w['wind'] < 15: continue
+            if not w.get('outdoor') or w.get('wind') is None: continue
+            rain = w.get('rain_mm') or 0
+            if w['wind'] < 15 and rain < 2: continue
             hrs = (pd.Timestamp(w['kick']).timestamp() - now) / 3600
             if not 0 < hrs <= 24: continue
             key = f"wind:{w['game']}:{w['kick'][:10]}"
             if key in sent: continue
             sent[key] = now
-            lines.append(f"- **Wind** {w['game'].upper()} kicks off in {hrs:.0f}h: {w['wind']:.0f} mph, gusts {w['gust']:.0f}. Backtest: unders ~56% at 15+ mph. Market total now {w.get('book_total')}.")
+            lines.append(f"- **Weather** {w['game'].upper()} kicks off in {hrs:.0f}h: wind {w['wind']:.0f} mph, gusts {w['gust']:.0f}, rain {rain:.1f} mm. Backtest: unders ~55% at 15+ mph wind, ~58-67% at 2mm+ rain (rain is unproven on forecasts). Market total now {w.get('book_total')}.")
     failed = os.environ.get('FAILED', '').split()
     if failed:
         lines.append(f"- **Workflow step failed:** {', '.join(failed)}. See the Actions tab.")

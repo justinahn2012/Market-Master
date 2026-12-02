@@ -89,7 +89,7 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 
 ### Phase 4: signals (parallel, low effort)
 
-- [ ] **P4.1 Wind, done properly.** Pull historical forecasts for past games from the Open-Meteo historical forecast archive and re-run the unders test on the forecast available 24h before kickoff, not the game-time reading. Add crosswind (section 5, idea N6).
+- [x] **P4.1 Wind, done properly.** Pull historical forecasts for past games from the Open-Meteo historical forecast archive and re-run the unders test on the forecast available 24h before kickoff, not the game-time reading. Add crosswind (section 5, idea N6).
 - [ ] **P4.2 Auto-log** every wind and momentum signal with the price on each exchange at signal time, then the closing price and result. Dashboard shows the running record.
 - [ ] **P4.3 College football fade** (FINDINGS section 1): pre-register, then test on bowl season and on last season's games.
 - [ ] **P4.4 Live model gap:** needs real-time Polymarket US data (Phase 5). Paper-log every instance of the price sitting 5¢+ below the model.
@@ -193,3 +193,6 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 - 2026-12-01 P7.2: `alerts.py` + workflow step. Alerts post as comments on a GitHub issue labelled `alerts` (the GitHub app pushes them to a phone if the repo is watched). Fires on: a full-game or validated derivative quote 3c+ past fair after the fee; wind 15+ mph within 24h of kickoff; any failed step. Deduplicated for 21 days.
 - 2026-12-01 P3.2 (partial): scans every 20 minutes on Sunday mornings 13:00-18:00 UTC.
 - 2026-12-01 N7 killed (coach key-number credibility is zero). P4.1 under way: hourly ERA5 weather at kickoff for ~4,500 outdoor games being fetched.
+- 2026-12-01 N3 killed (market beats the reserving projection at every quarter end). Pregame total deserves ~97-99% credibility for remaining points.
+- 2026-12-01 P4.1a: windy unders weaker on independent ERA5 wind (55-56% at 15+ mph). New lead N10, rain: 58% / 67% unders at 2mm+ by era. Rain amounts added to the forecast log, dashboard and alerts; forward test on forecasts pre-registered.
+- 2026-12-01 N4 (volatility surface) folded into N1 for pregame: the coherence LP already checks every cross-ladder inconsistency with exact payoffs. A live version needs real-time data (Phase 5).

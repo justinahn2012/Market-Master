@@ -43,7 +43,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
   <div class="tiles" id="tiles"></div>
 
   <h2>Wind watch</h2>
-  <p class="sub">Outdoor games, forecast at kickoff (your local time). In the backtest, unders hit about 56–57% at 15+ mph.</p>
+  <p class="sub">Outdoor games, forecast at kickoff (your local time). Backtest: unders about 55% at 15+ mph wind; about 58–67% with 2mm+ of rain (rain not yet proven on forecasts).</p>
   <div class="card scroll" id="wind"></div>
 
   <h2>Line-move momentum</h2>
@@ -97,7 +97,7 @@ async function get(name){ if(window.__DATA__&&window.__DATA__[name]) return wind
   $('tiles').innerHTML=tiles.map(t=>'<div class="tile"><div class="l">'+t[0]+'</div><div class="v">'+t[1]+'</div><div class="d">'+t[2]+'</div></div>').join('');
   const W=(sig?sig.wind:[]).filter(w=>w.outdoor&&w.wind!=null).sort((a,b)=>b.wind-a.wind);
   const when=k=>new Date(k).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});
-  table('wind',['Game','','Wind','Gusts','Kickoff','Temp','Rain'],W.map(w=>[gname(w.game),badge(w.level),w.wind.toFixed(0)+' mph',w.gust.toFixed(0)+' mph',esc(when(w.kick)),w.temp+'°F',w.precip+'%']),'No outdoor games in the forecast window.');
+  table('wind',['Game','','Wind','Gusts','Rain','Kickoff','Temp'],W.map(w=>[gname(w.game),badge(w.level),w.wind.toFixed(0)+' mph',w.gust.toFixed(0)+' mph',(w.rain_mm!=null?w.rain_mm.toFixed(1)+' mm, ':'')+w.precip+'%',esc(when(w.kick)),w.temp+'°F']),'No outdoor games in the forecast window.');
   const M=(sig?sig.momentum:[]);
   table('mom',['Game','Hours to kick','Away now','72h ago','Move','Signal'],M.map(m=>[gname(m.game),m.hours_to_kick,c(m.away_now,0),c(m.away_72h,0),m.move==null?'–':(m.move>0?'+':'')+(m.move*100).toFixed(1)+'¢',m.signal?'<span class="badge">▲ Back '+esc(m.game.split('@')[m.signal==='away'?0:1].toUpperCase())+'</span>':'<span class="muted">'+esc(m.stage||'')+'</span>']),'No games found.');
   table('take',['Game','Rung','Bid','Ask','Fair','Edge after fee'],take.slice(0,25).map(r=>[gname(r.game),rung(r),c(r.bid),c(r.ask),c(r.fair),c(r.take_edge)]),'Nothing beats the fee right now. That is the normal state.');

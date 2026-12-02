@@ -7,7 +7,8 @@ Read this before testing anything. It lists what has already been tested, with s
 
 | Lead | Evidence | Caveat |
 |---|---|---|
-| Unders in windy outdoor NFL games | Wind 15+ mph: under hit 57.2% (1999–2014) and 56.4% (2015–2026), 674 games. Wind 12+ mph: 56.1% over 1,286 games. Books lower the total about 1 point; games score about 4 fewer. | Wind is the game-time reading, not the forecast available when betting. Does not survive a strict correction for the 33 angles tested. |
+| Unders in windy outdoor NFL games | Game-file wind 15+ mph: 57.2% (1999–2014), 56.4% (2015–2026), 674 games. Re-tested with independent ERA5 wind at the stadium: 54.8% / 55.9% (n 135/136); 10+ mph 55.3% / 60.1% (n 655/579). | Weaker on independent data. Still the actual weather, not the forecast. |
+| Unders in rain (new, 2026-12-01) | ERA5 rain 2mm+ around kickoff: 58.4% (1999–2014, n 178), 66.7% (2015–2026, n 171); rises steadily with rain amount; with 10+ mph wind 69% (n 145). Market lowers total ~1 point. | Found while testing wind, not pre-registered; weaker 2009–17 (57%). Forward test on forecasts (N10) running. |
 | Line-move momentum (Polymarket moneyline) | Move between 72h and 24h before kickoff predicts the last-24h move: beta 0.20, t 3.0, n 462. Moves of 2¢+ continued +0.93¢ (n 82, t 3.3). | Smaller than a taker fee. Useful only for choosing which side to post on. |
 | Live price vs public win-probability model (NFL) | Polymarket 5–10¢ below the nflfastR model, after removing the kickoff gap: +6.3¢ pooled (t 2.6). 2025: +8.2¢ (t 2.7). 2026: +2.6¢ (t 0.6). | Unproven. Prices were mid-market, not executable. Needs live paper log. |
 | College football: fade a 15¢+ move about 60 minutes in | +4.4¢ (t 2.2, n 468); +7.9¢ in the top-volume fifth (n 101). | One season. Found among many tests. |
