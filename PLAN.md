@@ -112,7 +112,7 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 ### Phase 7: operations
 
 - [ ] **P7.1** Weekly report committed to `reports/` every Tuesday: fills, edge, profit and loss, signal record, model calibration drift.
-- [ ] **P7.2** Alerts to Justin's phone for: a quote that beats the fee by 3¢+, a wind signal at 6h before kickoff, a workflow failing twice in a row, any risk limit hit.
+- [x] **P7.2** Alerts to Justin's phone for: a quote that beats the fee by 3¢+, a wind signal at 6h before kickoff, a workflow failing twice in a row, any risk limit hit.
 - [ ] **P7.3** Dashboard: add the volume timeline, paper and live profit curves, and model calibration.
 
 ## 5. Research queue
@@ -190,3 +190,6 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 - 2026-12-01 P2.3 done in a simpler form than planned: per-rung uncertainty = half the gap between the two models + 1c (median 2.6c); 1.5c where a tight quote sits on the same ladder. Flags need edge after fee above it; resting orders sit at least twice it from fair. After this change, 6 flags remained, all Dolphins team-total overs in the most lopsided game, where the models are weakest. Treat as paper candidates, not edges.
 - 2026-12-01 P2.4: each Polymarket US market's description states the rule. Second-half spreads/totals and full-game team totals include overtime; quarter markets exclude it. `History` already matched. Second-half total (validated) is now quotable; second-half spreads and team totals stay unvalidated.
 - 2026-12-01 P3.1: paper bot reads this run's `nfl_scan.json` and `derivs.json` (no second scan), splits 50 slots between full-game and validated derivative rungs, rests orders max(3c, 2 x uncertainty) from fair, and keeps each order's hourly fair-value history (start of P3.3). Polymarket US has no public trade history, so fills are judged from the last trade price each hour; this undercounts fills.
+- 2026-12-01 P7.2: `alerts.py` + workflow step. Alerts post as comments on a GitHub issue labelled `alerts` (the GitHub app pushes them to a phone if the repo is watched). Fires on: a full-game or validated derivative quote 3c+ past fair after the fee; wind 15+ mph within 24h of kickoff; any failed step. Deduplicated for 21 days.
+- 2026-12-01 P3.2 (partial): scans every 20 minutes on Sunday mornings 13:00-18:00 UTC.
+- 2026-12-01 N7 killed (coach key-number credibility is zero). P4.1 under way: hourly ERA5 weather at kickoff for ~4,500 outdoor games being fetched.

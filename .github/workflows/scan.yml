@@ -3,12 +3,14 @@ name: scan
 on:
   schedule:
     - cron: '7 * * * *'
+    - cron: '27,47 13-17 * * 0'   # Sunday mornings (8am-1pm ET): every 20 minutes before the early games
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scan_nfl.py', 'derivs.py', 'signals.py', 'paper_maker.py', 'volume_panel.py', 'coherence.py', 'pmus.py', '.github/workflows/scan.yml']
+    paths: ['scan_nfl.py', 'derivs.py', 'signals.py', 'paper_maker.py', 'volume_panel.py', 'coherence.py', 'pmus.py', 'alerts.py', '.github/workflows/scan.yml']
 permissions:
   contents: write
+  issues: write
 concurrency: scan
 jobs:
   scan:
@@ -19,18 +21,43 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12', cache: pip }
       - run: pip install -r requirements.txt
-      - run: python signals.py
+      - id: signals
+        run: python signals.py
         continue-on-error: true
-      - run: python scan_nfl.py
+      - id: scan
+        run: python scan_nfl.py
         continue-on-error: true
-      - run: python derivs.py
+      - id: derivs
+        run: python derivs.py
         continue-on-error: true
-      - run: python paper_maker.py
+      - id: paper
+        run: python paper_maker.py
         continue-on-error: true
-      - run: python volume_panel.py
+      - id: volume
+        run: python volume_panel.py
         continue-on-error: true
-      - run: python coherence.py
+      - id: coherence
+        run: python coherence.py
         continue-on-error: true
+      - name: Alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: >-
+            ${{ steps.signals.outcome == 'failure' && 'signals' || '' }} ${{ steps.scan.outcome == 'failure' && 'scan' || '' }}
+            ${{ steps.derivs.outcome == 'failure' && 'derivs' || '' }} ${{ steps.paper.outcome == 'failure' && 'paper' || '' }}
+            ${{ steps.volume.outcome == 'failure' && 'volume' || '' }} ${{ steps.coherence.outcome == 'failure' && 'coherence' || '' }}
+        run: |
+          python alerts.py
+          if [ -f out/alert_message.md ]; then
+            N=$(gh issue list --label alerts --state open --json number --jq '.[0].number')
+            if [ -z "$N" ]; then
+              gh label create alerts --color D93F0B 2>/dev/null || true
+              gh issue create --title "Market-Master alerts" --label alerts --body "Alerts from the hourly scan. Watch this repo in the GitHub app to get them on your phone."
+              N=$(gh issue list --label alerts --state open --json number --jq '.[0].number')
+            fi
+            gh issue comment "$N" --body-file out/alert_message.md
+            rm out/alert_message.md
+          fi
       - name: Save results
         run: |
           git config user.name "edge-monitor"
