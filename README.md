@@ -1,4 +1,6 @@
-# Edge Monitor
+# Market-Master
+
+**Start here:** [`PLAN.md`](PLAN.md) is the step-by-step plan. [`docs/FINDINGS.md`](docs/FINDINGS.md) is what has been tested so far.
 
 Watches NFL prediction markets for the handful of situations that held up in testing, and paper-trades them.
 Read-only public data. **Nothing in this repo places a real order.**

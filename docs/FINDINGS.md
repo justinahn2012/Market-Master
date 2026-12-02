@@ -1,0 +1,50 @@
+# Findings so far (as of 2026-12-01)
+
+Read this before testing anything. It lists what has already been tested, with sample sizes, so work is not repeated.
+"Edge" is in cents per $1 contract. Break-even at sportsbook −110 odds is 52.4%.
+
+## 1. Things that looked like an edge and still stand (weakly)
+
+| Lead | Evidence | Caveat |
+|---|---|---|
+| Unders in windy outdoor NFL games | Wind 15+ mph: under hit 57.2% (1999–2014) and 56.4% (2015–2026), 674 games. Wind 12+ mph: 56.1% over 1,286 games. Books lower the total about 1 point; games score about 4 fewer. | Wind is the game-time reading, not the forecast available when betting. Does not survive a strict correction for the 33 angles tested. |
+| Line-move momentum (Polymarket moneyline) | Move between 72h and 24h before kickoff predicts the last-24h move: beta 0.20, t 3.0, n 462. Moves of 2¢+ continued +0.93¢ (n 82, t 3.3). | Smaller than a taker fee. Useful only for choosing which side to post on. |
+| Live price vs public win-probability model (NFL) | Polymarket 5–10¢ below the nflfastR model, after removing the kickoff gap: +6.3¢ pooled (t 2.6). 2025: +8.2¢ (t 2.7). 2026: +2.6¢ (t 0.6). | Unproven. Prices were mid-market, not executable. Needs live paper log. |
+| College football: fade a 15¢+ move about 60 minutes in | +4.4¢ (t 2.2, n 468); +7.9¢ in the top-volume fifth (n 101). | One season. Found among many tests. |
+| NHL pregame favourites slightly overpriced | Priced 58.0%, won 55.4% (n 1,312, t −1.9). | About 1¢ after fee. Not actionable alone. |
+
+## 2. Tested and dead (do not re-test without new data)
+
+- **Trailing teams are underpriced (NFL live).** 459 games (2025 + 2026), minute prices joined to play-by-play. No deficit × quarter × favourite/underdog cell was mispriced in both seasons.
+- **Live prices miscalibrated by level.** Every price band within about 2¢ (NFL). NBA (1,751 games) and NHL (1,312 games): slope of outcome on live price is 1.00 ± 0.06 at every stage; the pregame price adds nothing once the live price is known. The "overreact early, underreact late" result from the academic literature does not appear on Polymarket.
+- **Fade the last play.** Nothing consistent. A fourth-quarter version (+3.6¢) failed: no dose-response, and one bet per game gave −0.9¢.
+- **Key numbers mispriced on alternate spread ladders.** 178 games, about 11,000 rungs at kickoff: calibrated. Implied mass on a 3-point favourite win 8.4% vs 8.7% historical; 7 points 6.2% vs 5.5%; 10 points 3.9% vs 3.0%.
+- **Classic sportsbook angles** (home underdogs, primetime home teams, off a bye, fade streaks, after a blowout, divisional or late-season or playoff underdogs): 49–54%, none profitable in both eras. Big home underdogs (+7.5 or more) faded from 59.5% to 55% (180 recent games).
+- **Longshot moneylines.** Underdogs of +400 or longer lost 13–16% per bet.
+- **Cross-exchange arbitrage, pregame.** Polymarket US vs Kalshi, 547 matching contracts: average gap 0.4¢, 9 crossed, 0 profitable after fees.
+- **Cross-exchange arbitrage, live.** NBA, 1 Hz, 9,528 game-seconds over 4 games: crossed by 1¢+ in 1.62% of seconds, 2¢+ in 0.04%; profitable after both fees in 0.021% (two one-second windows, about 100 shares). On 55 moves of 3¢+, Kalshi moved first 36%, Polymarket 16%, same second 47%.
+- **Polymarket US lagging the others (lead-lag taker).** 248 live NBA snapshots: never beyond both other exchanges by more than its fee. College basketball, 654 live snapshots over 14 games: 0.2%.
+- **Taker mispricings on first-half, quarter and team-total markets.** 3,024 rungs priced with the distribution model: 3 beat the model by 2¢+ after the fee, all in one lopsided game where the model has the least history.
+- **College basketball "huge edges" in price history.** An artifact. In thin games the recorded price collapses toward 50¢ when the order book empties at tip-off. The effect is zero in the top fifth of games by volume.
+
+## 3. Where the room is
+
+- Polymarket US moneylines are tight (about 1¢, often 0.25¢) and deep.
+- Wide books: 385 of 589 full-game spread/total rungs, and about 2,400 of 3,024 half/quarter/team-total rungs, leave room to rest an order 1.5–3¢ from fair value.
+- Volume: five days before kickoff those rungs barely trade (median 0 shares on wide rungs). By the end of two finished primetime games, the median spread rung had traded 92k–135k shares and the median total rung 67k–159k; moneylines about 21M. How much of that is pregame is unknown. Measuring it is the paper bot's job.
+- Fair-value accuracy: full-game rungs, leave-one-out error 0.8¢ on average (90th percentile 1.8¢). The derivative model reproduces held-out full-game prices to about 0.5¢ and the nine tight derivative quotes to 1.6¢.
+
+## 4. Facts about the exchanges (verified by hand; re-verify before relying on them)
+
+- **Polymarket (international)**, `gamma-api.polymarket.com` and `clob.polymarket.com`: closed to US traders. Used as a price reference only. Sports taker fee 0.05·p·(1−p), makers free. `prices-history` gives mid prices at 1-minute fidelity, not executable prices. Night games are sometimes filed under the UTC date.
+- **Polymarket US**, public data at `gateway.polymarket.us/v1`: **every public endpoint is cached for 30 seconds** (`Cache-Control: public, max-age=30`; the `Age` header says how old the snapshot is). `/markets/{slug}/bbo` and `/book` are rate limited at roughly a few requests per second; `/markets?slug=a&slug=b…` returns many quotes in one call. Real-time data and trading need an account API key (`api.polymarket.us`). Each market carries `feeCoefficient` (0.11 seen on 2026-12-01) and `orderPriceMinTickSize`. Published fee schedules changed several times in 2026; read the live field.
+- **Kalshi**, `api.elections.kalshi.com/trade-api/v2`: `/markets` list quotes **lag the real book by many seconds**; use `/markets/orderbooks?tickers=a&tickers=b` (best YES bid is the last entry of `yes_dollars`; YES ask is 1 − last `no_dollars` price). Taker fee 0.07·p·(1−p); NFL series also charge makers 0.0175·p·(1−p). Unauthenticated rate limit is a shared token bucket: expect 429s and back off. Sports contracts are not offered in every US state.
+- **Slug conventions (Polymarket US):** `aec-` moneyline (quote is the away team), `asc-…-neg-7pt5` = away −7.5, `asc-…-pos-7pt5` = away +7.5, `tsc-…-total-44pt5` = over 44.5, `tsc-…-tt-dal-20pt5` team total, period tags `1h 2h 1q 2q 3q 4q`, `atc-…-winner-1q-draw` three-way.
+- Whether second-half markets include overtime has **not** been verified. They are excluded from flags until the contract terms are read.
+
+## 5. Mistakes already made once
+
+1. Averaging edge inside each game and then across games is biased and produced fake 8¢ edges. Weight by play or second and bootstrap by game, or take one fixed observation per game.
+2. Kalshi's `/markets` list produced fake cross-exchange gaps (see above).
+3. A similarity-weighted model drifts toward ordinary games when the target is extreme. Re-weight so the weighted lines match the target (`scan_nfl.tilted`), or better, so weighted results reproduce the market's own prices (`derivs.market_weights`).
+4. Thin-market "prices" in history can be empty-book midpoints. Always split results by volume.

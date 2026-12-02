@@ -33,7 +33,8 @@ class Recorder:
         self.kser, self.pser, self.usl, self.espn = LEAGUES[league]
         self.alias = ALIAS.get(league, {})
         os.makedirs(out, exist_ok=True)
-        self.f = open(os.path.join(out, f'{league}_{date}.jsonl'), 'a', buffering=1)
+        self.path = os.path.join(out, f"{league}_{date}_{time.strftime('%H%M', time.gmtime())}.jsonl")   # start time (UTC) keeps same-day windows apart
+        self.f = open(self.path, 'a', buffering=1)
         self.lock = threading.Lock()
         self.stop = False
         self.stats = {'us': 0, 'intl': 0, 'kalshi': 0, 'score': 0, 'err': 0}

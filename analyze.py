@@ -73,7 +73,10 @@ if __name__ == '__main__':
     q, sc = load(sys.argv[1])
     live = set(sc[sc.st == 'in'].g) if len(sc) else set()
     print('quotes', q.v.value_counts().to_dict(), '| games', q.g.nunique(), '| hours', round((q.t.max() - q.t.min()) / 3600, 2), '| games seen live', sorted(live))
-    G = gaps(grid(q))
+    G0 = grid(q)
+    if G0.empty:
+        print('no overlapping quotes from two exchanges - nothing to analyze'); sys.exit(0)
+    G = gaps(G0)
     if len(sc):
         s2 = sc[['t', 'g', 'st', 'p', 'c', 'as', 'hs']].rename(columns={'as': 'away_pts', 'hs': 'home_pts'}).sort_values('t')
         G = pd.merge_asof(G.sort_values('t'), s2, on='t', by='g', direction='backward')

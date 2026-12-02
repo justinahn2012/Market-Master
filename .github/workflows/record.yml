@@ -34,7 +34,8 @@ jobs:
           python recorder.py --league "$LEAGUE" --date "$DATE" --minutes "$MIN" --out rec
       - name: Analyze
         if: always()
-        run: python analyze.py "rec/${LEAGUE}_${DATE}.jsonl" | tee "rec/${LEAGUE}_${DATE}_report.txt"
+        run: |
+          for f in rec/*.jsonl; do python analyze.py "$f" | tee "${f%.jsonl}_report.txt"; done
       - name: Keep the raw recording
         if: always()
         uses: actions/upload-artifact@v4

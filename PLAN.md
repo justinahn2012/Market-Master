@@ -1,0 +1,175 @@
+# Market-Master: execution plan
+
+Written 2026-12-01 for the model that executes it. Work top to bottom. Each step has an ID, what to do, and a
+"done when" test. Tick the box and add a one-line dated note under the step when it is finished.
+
+## 0. How to work from this plan
+
+1. Read `docs/FINDINGS.md` first. It says what is already tested and dead. Do not repeat it.
+2. Do one phase per session. Start each session by running the phase's checks before writing code.
+3. Keep changes small and pushed to `main`. The hourly `scan` workflow commits to `out/`, so `git pull --rebase` before every push.
+4. Every new test goes in `docs/HYPOTHESES.md` **before** it is run (hypothesis, data, pass/fail rule), and its result goes there after. This is the multiple-testing ledger.
+5. If a step needs something only Justin can do (section 8), do everything around it, then stop and ask once, plainly.
+6. When a number looks too good, assume a data artifact and check the list in FINDINGS section 5 before reporting it.
+
+## 1. Objective
+
+Find and run strategies on **Polymarket US** that make money after fees, sized to their real capacity, with the evidence to
+back each one. Kalshi and Polymarket (international) are price references only.
+
+The working thesis after the research in FINDINGS: prices are efficient for anyone who **takes** quotes. The opportunity is
+in **posting** orders on wide, thinly quoted ladders (alternate spreads and totals, halves, quarters, team totals), priced by a
+score-distribution model. Everything in this plan either proves or kills that thesis cheaply, then scales it carefully.
+
+Success test for the whole project: a live order-posting bot whose filled orders, measured against fair value at kickoff,
+average at least +1¢ per share after fees and rebates over 500+ fills, with the lower end of a 90% interval above zero.
+
+## 2. Hard rules
+
+- **No real orders** until Phase 6, and only after Justin says "go live" in writing with a dollar cap. Until then every bot runs in paper mode.
+- **Secrets never enter the repo.** This repo is public. API keys live in GitHub Actions secrets or a server environment only.
+- Trade only on an exchange and in a state where Justin's account is permitted. Never work around a geographic block.
+- Read-only public endpoints: stay inside their rate limits and their cache policy. Do not cache-bust Polymarket US.
+- Stakes rules, once live: post-only orders, a per-game exposure cap, a daily loss stop, cancel everything 15 minutes before kickoff, and a kill switch that works from a phone.
+- Statistical rules are in section 6. They are not optional.
+
+## 3. What exists today
+
+| Piece | File | State |
+|---|---|---|
+| Three-exchange recorder (about 1 Hz; Polymarket US at 30 s) | `recorder.py` | Works. Tested live on 4 NBA games. Moneylines only. |
+| Recording analysis | `analyze.py` | Works. Gaps, durations, lead-lag, dashboard summary. |
+| Full-game fair values and flags | `scan_nfl.py` | Works. 589 rungs, error about 0.8¢. |
+| Half / quarter / team-total fair values | `derivs.py` | Works. 3,024 rungs. Second-half rule unverified. |
+| Paper order-posting bot | `paper_maker.py` | Works. Full-game rungs only. 60 resting, 0 fills so far. |
+| Wind and line-move signals | `signals.py` | Works. |
+| Dashboard | `index.html` | Works locally. Needs GitHub Pages turned on. |
+| Schedules | `.github/workflows/scan.yml`, `record.yml` | Pushed. **Never yet run on GitHub.** |
+
+## 4. Phases
+
+### Phase 0: make it run by itself (first session, about an hour)
+
+- [ ] **P0.1 Confirm the hourly scan runs on GitHub.** Check `gh api repos/justinahn2012/Market-Master/actions/runs`. Open the first `scan` run's log.
+  Likely failures: an exchange refusing GitHub's addresses (look for 403/429), or a push race. Fix and re-run.
+  *Done when:* three consecutive hourly runs commit fresh `out/*.json`.
+- [ ] **P0.2 If an exchange blocks GitHub's servers,** move the pollers to a Cloudflare Worker on a cron trigger (Justin already deploys there) writing to the repo through the GitHub API, or to a $5 server. Decide by measuring, not guessing.
+- [ ] **P0.3 Dashboard live.** Needs Justin: Settings → Pages → branch `main`, folder `/`. Then confirm `https://justinahn2012.github.io/Market-Master/` loads on a phone and shows the latest stamp.
+- [ ] **P0.4 Thursday test.** After the Thursday-night `record` run: download the recording artifact, confirm all three exchanges logged and `out/live_summary.json` gained a row.
+- [ ] **P0.5 Tests.** Add `tests/` with pytest for: slug parsing and orientation for every market family (the most likely place for a sign error), the fee formula, `tilted` hitting its targets, and the paper bot's fill rule. Add a `ci.yml` that runs them on push.
+  *Done when:* CI is green and a deliberately flipped sign makes it red.
+
+### Phase 1: data foundation (this week, runs unattended after setup)
+
+- [ ] **P1.1 Record more than moneylines.** Add the main spread, main total and two neighbours each side to `recorder.py` for NFL, using Kalshi `/markets/orderbooks` and the Polymarket US multi-slug call.
+- [ ] **P1.2 Keep depth.** Store the top three price levels with sizes on each side, not just the best quote.
+- [ ] **P1.3 Record every NFL window through the end of the season, and one NBA slate a night** (cheap, large sample). Store recordings as compressed release assets or workflow artifacts, never in git history.
+- [ ] **P1.4 Volume timeline.** Hourly, log `sharesTraded` for a fixed panel of about 150 rungs per game (near the main line, all families). This answers the single most important open question: how much volume arrives before kickoff.
+  *Done when:* one full Sunday is captured and a chart shows cumulative volume by hours-to-kickoff for each family.
+- [ ] **P1.5 Forecast log.** Save the wind, gust, direction, temperature and rain forecast for each outdoor game at 72h, 24h, 6h and 1h before kickoff, with the total at those times on each exchange.
+
+### Phase 2: harden the pricing engine (2–3 sessions)
+
+- [ ] **P2.1 One model.** Replace the full-game `Model` in `scan_nfl.py` with the `market_weights` approach from `derivs.py`, so full-game and derivative fair values come from the same weighted set of past games.
+- [ ] **P2.2 Walk-forward validation.** For seasons 2021–2025, price every half, quarter and team-total outcome using only earlier seasons and the closing spread and total. Report calibration by decile and Brier score against two baselines: league-average frequencies, and a normal approximation. Publish the table in `docs/MODEL.md`.
+  *Done when:* calibration error is under 1.5¢ in every decile for first-half and team-total markets, or the families that fail are excluded from quoting.
+- [ ] **P2.3 Error bars per rung.** Bootstrap the weighted games to give each fair value a standard error. Quote margin = max(1.5¢, 2 × standard error). Replace the fixed margins in `paper_maker.py`.
+- [ ] **P2.4 Read the contract terms** for second-half, quarter, team-total and double-result markets (the `contractTermsUrl` field). Record how overtime, ties and postponements settle. Turn second-half markets on only once the rule is encoded and tested.
+- [ ] **P2.5 Feature coverage checklist.** For the margin and total distributions, test each of these as an added conditioning variable, obvious first, and record in `docs/MODEL.md` what was and was not tested and what it was worth: roof and surface; wind speed, gust, crosswind component, rain, temperature; altitude; rest days and travel; division game; week of season; pace and pass rate of both teams; kicker range; both coaches' fourth-down and two-point tendencies; quarterback change; referee crew.
+- [ ] **P2.6 More reference prices.** Add Kalshi's first-half and team-total series where they exist, so derivative ladders can be anchored to tight quotes.
+
+### Phase 3: paper bot v2 (2 sessions, then let it run two full NFL weeks)
+
+- [ ] **P3.1 Quote the derivative families** that passed P2.2, alongside full-game rungs. Prioritise by measured pregame volume from P1.4.
+- [ ] **P3.2 Better fill detection.** Poll resting rungs every 5 minutes on game day. Keep the strict rule (the market must have traded at or through our price).
+- [ ] **P3.3 Measure what matters.** For every paper fill store fair value at fill, at +5, +30 and +60 minutes, at kickoff, and the settlement result. Report average edge at kickoff by family, hours-to-kickoff, book width, and how the fair value was built.
+- [ ] **P3.4 Adverse-selection test.** Compare fair-value drift after our fills with drift at the same moments on rungs where we were not filled. If fills are followed by moves against us larger than the margin, the quotes are being picked off.
+- [ ] **P3.5 Inventory.** Add per-game net exposure in points of spread and total, and skew quotes to flatten it.
+- [ ] **Gate A (decide to continue):** at least 300 paper fills; average edge at kickoff at least +1¢ after rebate; 90% interval above zero; no family with significantly negative edge still being quoted. If it fails, stop the bot work and move effort to section 5.
+
+### Phase 4: signals (parallel, low effort)
+
+- [ ] **P4.1 Wind, done properly.** Pull historical forecasts for past games from the Open-Meteo historical forecast archive and re-run the unders test on the forecast available 24h before kickoff, not the game-time reading. Add crosswind (section 5, idea N6).
+- [ ] **P4.2 Auto-log** every wind and momentum signal with the price on each exchange at signal time, then the closing price and result. Dashboard shows the running record.
+- [ ] **P4.3 College football fade** (FINDINGS section 1): pre-register, then test on bowl season and on last season's games.
+- [ ] **P4.4 Live model gap:** needs real-time Polymarket US data (Phase 5). Paper-log every instance of the price sitting 5¢+ below the model.
+
+### Phase 5: account and real-time data (needs Justin; an hour of his time)
+
+- [ ] **P5.1** Justin completes Polymarket US identity verification in the iOS app, creates an API key, and adds it as GitHub secrets `PMUS_KEY_ID` and `PMUS_SECRET`. He confirms sports contracts are available to him.
+- [ ] **P5.2** Switch the recorder's Polymarket US leg to the authenticated websocket. Re-measure lead-lag against Kalshi with real-time data.
+- [ ] **P5.3** Read the fee schedule and any maker-rebate or liquidity-reward programme from the API and the rulebook; store them in `docs/FEES.md` with the date. Confirm automated quoting is allowed for retail API users.
+- [ ] **P5.4** Read-only account check: balances, open orders, order history. No orders placed.
+
+### Phase 6: live, small (only after Gate A and Justin's written go)
+
+- [ ] **P6.1 Order manager** (`live/`): post-only limit orders, idempotent client order IDs, cancel-and-replace on fair-value moves, cancel-all before kickoff, reconcile fills against the exchange every cycle, and write an append-only ledger.
+- [ ] **P6.2 Risk:** hard caps in code and in config: total exposure, per game, per rung, daily loss. A `KILL` file in the repo, or a workflow button, cancels everything and halts.
+- [ ] **P6.3 Dry run for one slate** with orders priced far from the market, to prove the plumbing: placed, visible, cancelled, reconciled.
+- [ ] **P6.4 Live at a $200 total cap** for two NFL weeks. Compare live fills with what the paper bot predicted for the same rungs.
+- [ ] **Gate B (scale):** live edge at kickoff within a cent of paper, at least 200 live fills, no reconciliation errors. Then raise the cap in steps of 2×, re-checking each time.
+
+### Phase 7: operations
+
+- [ ] **P7.1** Weekly report committed to `reports/` every Tuesday: fills, edge, profit and loss, signal record, model calibration drift.
+- [ ] **P7.2** Alerts to Justin's phone for: a quote that beats the fee by 3¢+, a wind signal at 6h before kickoff, a workflow failing twice in a row, any risk limit hit.
+- [ ] **P7.3** Dashboard: add the volume timeline, paper and live profit curves, and model calibration.
+
+## 5. Research queue
+
+Run these beside the phases. One line in `docs/HYPOTHESES.md` before each. Stop any idea at its kill rule.
+
+### Conventional (cheap, data in hand)
+
+- **C1 Pregame share of volume** by family and hours-to-kickoff (P1.4). Kill the maker thesis for any family with under 5% of volume pregame.
+- **C2 Polymarket US vs sportsbook close.** With a paid odds feed (about $30 a month) test whether Polymarket US lags sportsbook line moves by minutes. Kill if the lag is under 60 seconds at the median.
+- **C3 Inactives.** In the 90 minutes before kickoff, do thin rungs reprice more slowly than the moneyline after the inactive list posts? Uses the recorder only.
+
+### Outside the box
+
+None of these appears in the research found so far. That is not proof nobody does them. Each is built on things already in this repo.
+
+- **N1 Coherence arbitrage by linear programme.** The weighted set of past games in `derivs.market_weights` is a scenario book: every market's payoff is known in every scenario. Team totals must add up to the game total; halves must add up to the game; the margin is the difference of team totals. Different people quote each ladder. Solve a linear programme over all bids and asks on one game for the portfolio with the best worst-case payoff across scenarios.
+  *Test:* run on every hourly snapshot. *Pass:* portfolios with a non-negative worst case after fees, or a worst case above −1¢ with expected value above +3¢. *Kill:* none in two weeks of snapshots.
+- **N2 Scenario-hedged quoting.** When a posted order on a thin rung fills, hedge it at once with the deep moneyline, main spread and main total on the same exchange, using minimum-variance hedge ratios computed from the scenario book. The bot then earns the wide spread while carrying only the leftover mismatch, so it can quote far more size per dollar of risk.
+  *Test:* in paper fills, compare the variance of hedged and unhedged profit. *Pass:* variance cut by half or more with edge still positive after the hedge's taker fees.
+- **N3 Reserving methods for live games.** Treat points by quarter as a development triangle. Project the final total and margin with a Bornhuetter-Ferguson blend: the pregame line is the prior, points so far are the emergence, and the credibility given to each is fitted by quarter. Compare the fitted credibility with the weight the live market actually puts on the pregame line (the regression in FINDINGS). Use it to price live totals and team totals on thin ladders where no other exchange gives a reference.
+  *Test:* walk-forward on `data/quarters.csv`, then against recorded live totals. *Kill:* if it does not beat the public win-probability model on held-out seasons.
+- **N4 A volatility surface for a game.** Under a simple model the final margin is normal with a standard deviation that shrinks with time left. Back out the implied standard deviation from the moneyline, from each alternate spread and from each total, pregame and live. If one ladder implies a different volatility from another on the same game, one of them is wrong. Trade the cheap one against the dear one.
+  *Test:* compute per snapshot; check whether gaps close. *Pass:* gaps above the fee that revert within the game.
+- **N5 Parlay quoting.** Polymarket US markets carry `comboEnabled` and a request-for-quote configuration. Research on another exchange found multi-game parlays cost more than their legs multiplied. Being the seller of that markup is the profitable side. For same-game combinations, the scenario book gives the true joint probability, which a legs-multiplied price ignores.
+  *First step:* find out whether a retail API account can answer quote requests. *Kill:* if it cannot.
+- **N6 Crosswind, not wind speed.** Record each outdoor stadium's field direction. Split forecast wind into along-field and across-field parts. Kicks and deep passes should suffer most from crosswind and gusts. Test unders, field-goal misses and passing yards against each component for 1999–2026 using archived hourly weather at the stadium.
+  *Pass:* crosswind adds predictive power beyond wind speed in a held-out era.
+- **N7 Team-specific key numbers by credibility.** The league-wide chance of a 3- or 7-point margin hides coach effects: coaches who go for two and go for it on fourth down shift mass from 3 and 7 toward 1, 2, 5, 6 and 8. Blend each matchup's own history with the league prior using Bühlmann credibility and re-price alternate spreads at the key numbers.
+  *Test:* does the blended estimate predict exact margins better out of sample? *Kill:* if the credibility factor fits below 0.05.
+- **N8 The game is over before the price says so.** From play-by-play, flag the moment the leading team can run out the clock (ball, down, time, opponent timeouts). Check the minute prices already collected for 459 NFL games: how far below $1 was the leader at that moment, and for how long?
+  *Pass:* 1¢ or more available for 60 seconds or more, net of the fee near $1 (which is small).
+- **N9 An information clock for quotes.** Volatility in these markets arrives on a schedule: injury reports, inactives, weather updates, kickoff. Fit how much fair value moves in each window and widen or pull quotes ahead of the noisy ones, as option market-makers do around earnings.
+  *Test:* in paper fills, does it cut adverse selection (P3.4) without cutting fills by more?
+
+Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (historical, cheap), then N3 and N4, then N2, N9 and N5, which need paper fills or account access.
+
+## 6. Statistical standards
+
+1. Weight by play or second and bootstrap **by game**; or take one fixed observation per game. Never average inside a game first.
+2. A finding counts only if it holds in two separate periods, or in a pre-registered follow-up.
+3. Report the number of things tested alongside any "significant" result. Expect one in twenty to pass by luck.
+4. Mid prices are not executable prices. A taker result must be shown at the ask plus the fee. A maker result must be shown at kickoff fair value, not at fill.
+5. Split every result by volume. Thin markets produce fake prices.
+6. State what was not tested.
+
+## 7. Gates at a glance
+
+| Gate | Condition | If it fails |
+|---|---|---|
+| A (after Phase 3) | 300+ paper fills, +1¢ at kickoff after rebate, interval above zero | Stop bot work; pursue section 5 only |
+| B (after P6.4) | Live matches paper within 1¢ over 200+ fills, clean reconciliation | Stay at the $200 cap and diagnose |
+
+## 8. Only Justin can do these
+
+- [ ] Turn on GitHub Pages (P0.3).
+- [ ] Polymarket US verification and API key, added as GitHub secrets (P5.1).
+- [ ] Confirm which exchanges and contract types his account may trade.
+- [ ] Decide on a paid odds feed for C2.
+- [ ] The written "go live" and the dollar cap (Phase 6).
