@@ -34,7 +34,7 @@ def pick_slugs(s):
     if P.empty: return []
     ml = list(P[P.kind == 'win'].slug.unique())
     P = P.assign(d=(P.bid.fillna(.5) - .5).abs()).sort_values('d')
-    rungs = [x for x in P[P.kind != 'win'].slug.unique()][:20]
+    rungs = [x for x in P[(P.kind != 'win') & P.bid.notna()].slug.unique()][:20]
     return (ml + rungs)[:40]
 
 

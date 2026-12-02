@@ -26,6 +26,9 @@ jobs:
         with: { python-version: '3.12', cache: pip }
       - run: pip install -r requirements.txt
       - name: Record
+        env:
+          PMUS_KEY_ID: ${{ secrets.PMUS_KEY_ID }}
+          PMUS_SECRET: ${{ secrets.PMUS_SECRET }}
         run: |
           LEAGUE="${{ github.event.inputs.league || 'nfl' }}"
           if [ "${{ github.event.schedule }}" = "20 23 * * *" ]; then LEAGUE=nba; fi
@@ -33,11 +36,13 @@ jobs:
           if [ -z "$DATE" ]; then DATE=$(TZ=America/New_York date +%F); fi
           MIN="${{ github.event.inputs.minutes || '300' }}"
           echo "LEAGUE=$LEAGUE" >> $GITHUB_ENV; echo "DATE=$DATE" >> $GITHUB_ENV
+          python pmus_ws.py --league "$LEAGUE" --date "$DATE" --minutes "$MIN" --out rec > rec_ws.log 2>&1 &
           python recorder.py --league "$LEAGUE" --date "$DATE" --minutes "$MIN" --out rec
+          wait; cat rec_ws.log
       - name: Analyze
         if: always()
         run: |
-          for f in rec/*.jsonl; do (python analyze.py "$f"; python analyze_rungs.py "$f") | tee "${f%.jsonl}_report.txt"; done
+          for f in $(ls rec/*.jsonl | grep -v pmusws); do (python analyze.py "$f"; python analyze_rungs.py "$f") | tee "${f%.jsonl}_report.txt"; done
       - name: Keep the raw recording
         if: always()
         uses: actions/upload-artifact@v4

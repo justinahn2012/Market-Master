@@ -7,7 +7,7 @@ on:
       seconds: { description: 'Seconds of websocket capture', default: '300' }
   push:
     branches: [main]
-    paths: ['phase5_check.py', 'pmus_auth.py', '.github/workflows/phase5.yml']
+    paths: ['phase5_check.py', 'pmus_auth.py', 'pmus_ws.py', '.github/workflows/phase5.yml']
 permissions:
   contents: write
 concurrency: phase5
@@ -24,7 +24,10 @@ jobs:
           PMUS_KEY_ID: ${{ secrets.PMUS_KEY_ID }}
           PMUS_SECRET: ${{ secrets.PMUS_SECRET }}
           WS_SECONDS: ${{ inputs.seconds || '300' }}
-        run: python phase5_check.py
+        run: |
+          python phase5_check.py
+          python pmus_ws.py --league nfl --date 2026-12-03 --minutes 3 --out rec_test
+          python -c "import json,collections;L=[json.loads(l) for l in open('rec_test/pmusws_nfl_2026-12-03.jsonl')];print(collections.Counter(x['k'] for x in L));print(len({x.get('s') for x in L}),'markets with data')"
       - name: Save results
         if: always()
         run: |
