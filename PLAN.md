@@ -66,7 +66,7 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 - [ ] **P1.3 Record every NFL window through the end of the season, and one NBA slate a night** (cheap, large sample). Store recordings as compressed release assets or workflow artifacts, never in git history.
 - [ ] **P1.4 Volume timeline.** Hourly, log `sharesTraded` for a fixed panel of about 150 rungs per game (near the main line, all families). This answers the single most important open question: how much volume arrives before kickoff.
   *Done when:* one full Sunday is captured and a chart shows cumulative volume by hours-to-kickoff for each family.
-- [ ] **P1.5 Forecast log.** Save the wind, gust, direction, temperature and rain forecast for each outdoor game at 72h, 24h, 6h and 1h before kickoff, with the total at those times on each exchange.
+- [x] **P1.5 Forecast log.** Save the wind, gust, direction, temperature and rain forecast for each outdoor game at 72h, 24h, 6h and 1h before kickoff, with the total at those times on each exchange.
 
 ### Phase 2: harden the pricing engine (2–3 sessions)
 
@@ -185,3 +185,4 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 - 2026-12-01 First rung snapshot (Sunday games, pregame): near the main line Polymarket US is tight (spreads 0.5c, totals 1.5c median) and within 0.3c of the other exchanges. Room to rest an order 1.5c from fair: 4% of spread snapshots, 15% of total snapshots. The wide books are further from the main line.
 - Bug found: Polymarket US multi-slug calls return 20 markets by default; `limit=100` needed. The 2026-12-01 college basketball probe saw only about half its games because of this.
 - Bug found: ESPN scoreboard defaults to the previous week; recorder now passes the date.
+- 2026-12-01 P1.5: `signals.py` appends every outdoor game's hourly forecast (wind, gust, direction, temp, rain) with the market's main total to `out/forecast_log.csv`. P1.3: nightly NBA recording added (23:20 UTC).

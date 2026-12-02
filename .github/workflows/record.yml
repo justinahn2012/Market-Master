@@ -8,6 +8,7 @@ on:
     - cron: '45 20 * * 0'   # Sunday late window   (Sun 20:45 UTC)
     - cron: '55 0 * * 1'    # Sunday night game    (Mon 00:55 UTC)
     - cron: '50 0 * * 2'    # Monday night game    (Tue 00:50 UTC)
+    - cron: '20 23 * * *'   # NBA nightly slate    (23:20 UTC, ~6:20pm ET)
   workflow_dispatch:
     inputs:
       league:  { description: 'nfl, nba or nhl', default: 'nfl' }
@@ -27,6 +28,7 @@ jobs:
       - name: Record
         run: |
           LEAGUE="${{ github.event.inputs.league || 'nfl' }}"
+          if [ "${{ github.event.schedule }}" = "20 23 * * *" ]; then LEAGUE=nba; fi
           DATE="${{ github.event.inputs.date }}"
           if [ -z "$DATE" ]; then DATE=$(TZ=America/New_York date +%F); fi
           MIN="${{ github.event.inputs.minutes || '300' }}"

@@ -39,7 +39,7 @@ def wind(g, s):
             out.append(dict(base, outdoor=False)); continue
         la, lo = STADIUM[r.stadium_id]
         try:
-            j = s.get('https://api.open-meteo.com/v1/forecast', params=dict(latitude=la, longitude=lo, hourly='wind_speed_10m,wind_gusts_10m,temperature_2m,precipitation_probability',
+            j = s.get('https://api.open-meteo.com/v1/forecast', params=dict(latitude=la, longitude=lo, hourly='wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,precipitation_probability',
                       wind_speed_unit='mph', temperature_unit='fahrenheit', forecast_days=10, timezone='UTC'), timeout=20).json()['hourly']
             t = pd.to_datetime(j['time']).tz_localize('UTC')
             m = (t >= r.kick.floor('h')) & (t <= r.kick.floor('h') + pd.Timedelta(hours=3))
@@ -47,6 +47,7 @@ def wind(g, s):
             w = float(np.mean(np.array(j['wind_speed_10m'])[m])); gst = float(np.max(np.array(j['wind_gusts_10m'])[m]))
             out.append(dict(base, outdoor=True, wind=round(w, 1), gust=round(gst, 1), temp=round(float(np.mean(np.array(j['temperature_2m'])[m])), 0),
                             precip=int(np.max(np.array(j['precipitation_probability'])[m]) if j.get('precipitation_probability') else 0),
+                            dir=round(float(np.degrees(np.arctan2(np.mean(np.sin(np.radians(np.array(j['wind_direction_10m'])[m]))), np.mean(np.cos(np.radians(np.array(j['wind_direction_10m'])[m])))))) % 360),
                             level='strong' if w >= 15 else 'watch' if w >= 12 else 'calm', book_total=None if pd.isna(r.total_line) else float(r.total_line)))
         except Exception as e:
             out.append(dict(base, outdoor=True, error=str(e)[:80]))
@@ -93,6 +94,19 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     s = requests.Session(); g = schedule()
     W = wind(g, s); M = momentum(g, s)
+    # P1.5 forecast log: every hourly forecast with the market's main total at that moment, to test wind on forecasts later
+    import csv
+    try: fits = json.load(open(os.path.join(HERE, 'out', 'nfl_scan.json')))['fits']
+    except Exception: fits = {}
+    path = os.path.join(HERE, 'out', 'forecast_log.csv'); new = not os.path.exists(path)
+    with open(path, 'a', newline='') as f:
+        cw = csv.writer(f)
+        if new: cw.writerow(['t', 'game', 'kick', 'hours_to_kick', 'wind', 'gust', 'dir', 'temp', 'precip', 'market_total', 'book_total'])
+        now = time.time()
+        for w in W:
+            if not w.get('outdoor') or 'wind' not in w: continue
+            hrs = round((pd.Timestamp(w['kick']).timestamp() - now) / 3600, 2)
+            cw.writerow([int(now), w['game'], w['kick'], hrs, w['wind'], w['gust'], w.get('dir'), w['temp'], w['precip'], fits.get(w['game'], {}).get('total'), w.get('book_total')])
     json.dump(dict(stamp=time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), wind=W, momentum=M), open(os.path.join(HERE, 'out', 'signals.json'), 'w'))
     print('WIND (outdoor games)')
     for w in W:
