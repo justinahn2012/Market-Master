@@ -41,8 +41,15 @@ def wind(g, s):
             out.append(dict(base, outdoor=False)); continue
         la, lo = STADIUM[r.stadium_id]
         try:
-            j = s.get('https://api.open-meteo.com/v1/forecast', params=dict(latitude=la, longitude=lo, hourly='wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,precipitation_probability,precipitation',
-                      wind_speed_unit='mph', temperature_unit='fahrenheit', forecast_days=10, timezone='UTC'), timeout=20).json()['hourly']
+            j = None
+            for a in range(3):
+                try:
+                    j = s.get('https://api.open-meteo.com/v1/forecast', params=dict(latitude=la, longitude=lo, hourly='wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,precipitation_probability,precipitation',
+                              wind_speed_unit='mph', temperature_unit='fahrenheit', forecast_days=10, timezone='UTC'), timeout=45).json()['hourly']
+                    break
+                except Exception:
+                    if a == 2: raise
+                    time.sleep(5 * (a + 1))
             t = pd.to_datetime(j['time']).tz_localize('UTC')
             m = (t >= r.kick.floor('h')) & (t <= r.kick.floor('h') + pd.Timedelta(hours=3))
             if not m.any(): out.append(dict(base, outdoor=True)); continue
