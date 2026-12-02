@@ -49,6 +49,8 @@ Read this before testing anything. It lists what has already been tested, with s
 - **Slug conventions (Polymarket US):** `aec-` moneyline (quote is the away team), `asc-…-neg-7pt5` = away −7.5, `asc-…-pos-7pt5` = away +7.5, `tsc-…-total-44pt5` = over 44.5, `tsc-…-tt-dal-20pt5` team total, period tags `1h 2h 1q 2q 3q 4q`, `atc-…-winner-1q-draw` three-way.
 - Overtime (from market descriptions, 2026-12-01): second-half markets and full-game team totals include it; quarter markets exclude it.
 
+- **In-game prices vs ESPN and the trailing team (N11, N12; 2026-12-02).** Kalshi minute bid/ask candles for 459 regular and postseason games (Aug 2025 to Nov 2026, live and `/historical` endpoints) against ESPN's per-play win probability. Kalshi is more accurate than ESPN (Brier 0.157 vs 0.162, difference significant). Trading ESPN's disagreements loses or breaks even after fees. Buying a trailing or leading team the first time its price enters a band wins at almost exactly the price; every band loses the spread plus fee (1.4–2.6¢). The "trailing team is underpriced" idea is dead on real market prices too. Data: `n11_pull.py` (about 15 minutes for all games), `n11_an.py`, `n12_an.py`.
+- **Historical intraday data available:** Kalshi keeps every trade and 1-minute bid/ask candles back to Aug 2025 (older than the cutoff in `GET /historical/cutoff` moves to `/historical/...`, with field names `close` instead of `close_dollars`). Polymarket US has no history at all, so its live feed has to be recorded going forward.
 ## 5. Mistakes already made once
 
 1. Averaging edge inside each game and then across games is biased and produced fake 8¢ edges. Weight by play or second and bootstrap by game, or take one fixed observation per game.
