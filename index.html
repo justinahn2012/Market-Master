@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge Monitor</title>
+<style>
+:root{color-scheme:light;--surface:#ffffff;--surface-2:#f5f5f4;--line:#e4e4e2;--text:#191919;--text-2:#666666;--accent:#257de0;
+  --good:#0aac23;--good-text:#006c10;--warn:#fbb315;--warn-text:#7a5200;--crit:#dc3c3d;--chip:#eef4fd}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#191919;--surface-2:#232323;--line:#383838;--text:#efefef;--text-2:#9c9c9c;--accent:#338ced;
+  --good-text:#0aac23;--warn-text:#fbb315;--chip:#1d2a3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:22px;margin:4px 0 2px}
+h2{font-size:16px;margin:28px 0 4px}
+.sub{color:var(--text-2);font-size:13px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--surface-2);border-radius:10px;padding:12px}
+.tile .l{color:var(--text-2);font-size:12.5px}
+.tile .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .d{color:var(--text-2);font-size:12px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{color:var(--text-2);font-weight:500;font-size:12px;background:var(--surface-2)}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--surface-2);color:var(--text)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.empty{padding:14px;color:var(--text-2);font-size:13.5px}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);margin:6px 0}
+.note{color:var(--text-2);font-size:12.5px;margin-top:6px}
+.muted{color:var(--text-2)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Edge Monitor</h1>
+  <p class="sub" id="stamp">Loading…</p>
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Wind watch</h2>
+  <p class="sub">Outdoor games, forecast at kickoff (your local time). In the backtest, unders hit about 56–57% at 15+ mph.</p>
+  <div class="card scroll" id="wind"></div>
+
+  <h2>Line-move momentum</h2>
+  <p class="sub">A move of 2¢ or more between 72 and 24 hours before kickoff tended to continue about 0.9¢.</p>
+  <div class="card scroll" id="mom"></div>
+
+  <h2>Mispriced right now</h2>
+  <p class="sub">Polymarket US quotes that beat fair value by more than the taker fee.</p>
+  <div class="card scroll" id="take"></div>
+
+  <h2>Room to post orders</h2>
+  <p class="sub">Polymarket US books wide enough to rest an order at least 1.5¢ from fair value. Rungs nearest the main line first, since those trade most.</p>
+  <select id="gsel" aria-label="Game"></select>
+  <div class="card scroll" id="post"></div>
+
+  <h2>Halves, quarters and team totals</h2>
+  <p class="sub">Priced with the score-distribution model, tuned to match each game's full-game prices. Books here are wide; listed quotes beat the model by 2¢+ after the fee.</p>
+  <div class="card scroll" id="deriv"></div>
+
+  <h2>Paper bot</h2>
+  <p class="sub">Pretend orders only. A paper order counts as filled only if the real market later traded at or through its price.</p>
+  <div class="card scroll" id="paper"></div>
+
+  <h2>Live recordings</h2>
+  <p class="sub">Second-by-second comparison of Polymarket and Kalshi during games.</p>
+  <div class="card scroll" id="live"></div>
+  <p class="note">Public read-only data. Polymarket US public quotes can be up to 30 seconds old. Nothing here places a trade.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const c=(x,d=1)=>x==null||isNaN(x)?'–':(x*100).toFixed(d)+'¢';
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const gname=g=>esc(g).toUpperCase().replace('@',' at ');
+function rung(r){ if(r.kind==='total') return 'Over '+(r.k-0.5); const t=r.game.split('@')[r.side==='away'?0:1].toUpperCase(); return r.kind==='win'?t+' win':t+' −'+(r.k-0.5); }
+function table(el,head,rows,empty){ if(!rows.length){$(el).innerHTML='<div class="empty">'+empty+'</div>';return;}
+  $(el).innerHTML='<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'; }
+function badge(level){ const m={strong:['var(--crit)','▲ Strong'],watch:['var(--warn)','● Watch'],calm:['var(--good)','○ Calm']}[level]||['var(--line)',level];
+  return '<span class="badge"><span class="dot" style="background:'+m[0]+'"></span>'+m[1]+'</span>'; }
+async function get(name){ if(window.__DATA__&&window.__DATA__[name]) return window.__DATA__[name];
+  try{ const r=await fetch('out/'+name+'.json?'+Date.now()); if(r.ok) return await r.json(); }catch(e){} return null; }
+(async()=>{
+  const [scan,sig,paper,live,der]=await Promise.all(['nfl_scan','signals','paper','live_summary','derivs'].map(get));
+  $('stamp').textContent=scan?'Updated '+scan.stamp:'No scan data yet';
+  const rows=scan?scan.rows:[]; const take=rows.filter(r=>r.take_edge>0).sort((a,b)=>b.take_edge-a.take_edge);
+  const post=rows.filter(r=>r.post_bid!=null||r.post_ask!=null);
+  const ps=paper&&paper.summary||{};
+  const tiles=[['Rungs priced',rows.length,scan&&scan.accuracy&&scan.accuracy.cal_mae!=null?'fair value off by '+c(scan.accuracy.cal_mae)+' on average':''],
+    ['Mispriced now',take.length,take.length?'best '+c(take[0].take_edge)+' after fee':'none beat the fee'],
+    ['Room to post',post.length,'books ≥1.5¢ from fair'],
+    ['Paper fills',(ps.filled||0)+' / '+(ps.posted||0),ps.paper_pnl!=null?'paper P&L $'+ps.paper_pnl.toFixed(2):'no fills yet']];
+  $('tiles').innerHTML=tiles.map(t=>'<div class="tile"><div class="l">'+t[0]+'</div><div class="v">'+t[1]+'</div><div class="d">'+t[2]+'</div></div>').join('');
+  const W=(sig?sig.wind:[]).filter(w=>w.outdoor&&w.wind!=null).sort((a,b)=>b.wind-a.wind);
+  const when=k=>new Date(k).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});
+  table('wind',['Game','','Wind','Gusts','Kickoff','Temp','Rain'],W.map(w=>[gname(w.game),badge(w.level),w.wind.toFixed(0)+' mph',w.gust.toFixed(0)+' mph',esc(when(w.kick)),w.temp+'°F',w.precip+'%']),'No outdoor games in the forecast window.');
+  const M=(sig?sig.momentum:[]);
+  table('mom',['Game','Hours to kick','Away now','72h ago','Move','Signal'],M.map(m=>[gname(m.game),m.hours_to_kick,c(m.away_now,0),c(m.away_72h,0),m.move==null?'–':(m.move>0?'+':'')+(m.move*100).toFixed(1)+'¢',m.signal?'<span class="badge">▲ Back '+esc(m.game.split('@')[m.signal==='away'?0:1].toUpperCase())+'</span>':'<span class="muted">'+esc(m.stage||'')+'</span>']),'No games found.');
+  table('take',['Game','Rung','Bid','Ask','Fair','Edge after fee'],take.slice(0,25).map(r=>[gname(r.game),rung(r),c(r.bid),c(r.ask),c(r.fair),c(r.take_edge)]),'Nothing beats the fee right now. That is the normal state.');
+  const games=[...new Set(post.map(r=>r.game))]; $('gsel').innerHTML='<option value="">All games ('+post.length+')</option>'+games.map(g=>'<option value="'+esc(g)+'">'+gname(g)+'</option>').join('');
+  const drawPost=()=>{ const g=$('gsel').value; const P=post.filter(r=>!g||r.game===g).sort((a,b)=>Math.abs(a.fair-0.5)-Math.abs(b.fair-0.5)).slice(0,40);
+    table('post',['Game','Rung','Bid','Ask','Fair','Post bid','Post ask','Fair from'],P.map(r=>[gname(r.game),rung(r),c(r.bid),c(r.ask),c(r.fair),c(r.post_bid),c(r.post_ask),r.fair_src==='quotes'?'other exchanges':'model']),'No wide books right now.'); };
+  $('gsel').onchange=drawPost; drawPost();
+  const DR=(der?der.rows:[]).filter(r=>r.take_edge>0.02&&r.neff>=80&&r.period!=='2h').sort((a,b)=>b.take_edge-a.take_edge);
+  const nPost=(der?der.rows:[]).filter(r=>r.post_bid!=null||r.post_ask!=null).length;
+  table('deriv',['Game','Market','Bid','Ask','Fair','Edge after fee'],DR.slice(0,25).map(r=>[gname(r.game),esc(r.label),c(r.bid),c(r.ask),c(r.fair),c(r.take_edge)]),
+    der?(der.rows.length+' markets priced, none beat the model by 2¢ after the fee. '+nPost+' have room to post orders 3¢ from fair.'):'Not run yet.');
+  const O=paper?paper.orders||[]:[]; const F=O.filter(o=>o.status==='filled');
+  table('paper',['Game','Rung','Order','Price','Fair at fill','Fair latest','Edge now'],F.slice(-30).reverse().map(o=>{const sg=o.action==='bid'?1:-1;return [gname(o.game),rung(o),o.action==='bid'?'Buy':'Sell',c(o.price),c(o.fair_at_fill),c(o.fair_last),c(sg*(o.fair_last-o.price))];}),
+    (ps.posted?ps.open+' paper orders resting, none filled yet.':'Paper bot has not run yet.'));
+  const L=live?live.sessions||[]:[];
+  table('live',['Session','Live game-hours','Avg gap','Crossed ≥1¢','Crossed ≥2¢','Profitable after fees','Longest window'],L.map(s=>[esc(s.name),s.hours.toFixed(1),c(s.mean_abs_gap,2),(s.crossed_1c*100).toFixed(1)+'%',(s.crossed_2c*100).toFixed(2)+'%',(s.net_pos*100).toFixed(2)+'%',s.longest+'s']),'No recordings yet.');
+})();
+</script>
+</body>
+</html>

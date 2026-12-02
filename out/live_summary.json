@@ -1,0 +1,1 @@
+{"sessions": [{"name": "nba_2026-12-01", "hours": 2.65, "games": 4, "mean_abs_gap": 0.0026, "crossed_1c": 0.0162, "crossed_2c": 0.0004, "net_pos": 0.00021, "episodes": 2, "longest": 1, "moves": 55, "poly_first": 0.164, "kalshi_first": 0.364}]}
