@@ -80,7 +80,7 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 
 ### Phase 3: paper bot v2 (2 sessions, then let it run two full NFL weeks)
 
-- [ ] **P3.1 Quote the derivative families** that passed P2.2, alongside full-game rungs. Prioritise by measured pregame volume from P1.4.
+- [x] **P3.1 Quote the derivative families** that passed P2.2, alongside full-game rungs. Prioritise by measured pregame volume from P1.4.
 - [ ] **P3.2 Better fill detection.** Poll resting rungs every 5 minutes on game day. Keep the strict rule (the market must have traded at or through our price).
 - [ ] **P3.3 Measure what matters.** For every paper fill store fair value at fill, at +5, +30 and +60 minutes, at kickoff, and the settlement result. Report average edge at kickoff by family, hours-to-kickoff, book width, and how the fair value was built.
 - [ ] **P3.4 Adverse-selection test.** Compare fair-value drift after our fills with drift at the same moments on rungs where we were not filled. If fills are followed by moves against us larger than the margin, the quotes are being picked off.
@@ -189,3 +189,4 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 - 2026-12-01 P2.2 done (see docs/MODEL.md, HYPOTHESES P2.2). The history-weighted model was noisier than a normal approximation. Derivative fair value is now the average of the two; quoting is limited to families that passed (1h spread, 1h total, 1h and full-game team points, 2q and 4q totals). Quarter-1 spread/total and quarter-3 total are display only.
 - 2026-12-01 P2.3 done in a simpler form than planned: per-rung uncertainty = half the gap between the two models + 1c (median 2.6c); 1.5c where a tight quote sits on the same ladder. Flags need edge after fee above it; resting orders sit at least twice it from fair. After this change, 6 flags remained, all Dolphins team-total overs in the most lopsided game, where the models are weakest. Treat as paper candidates, not edges.
 - 2026-12-01 P2.4: each Polymarket US market's description states the rule. Second-half spreads/totals and full-game team totals include overtime; quarter markets exclude it. `History` already matched. Second-half total (validated) is now quotable; second-half spreads and team totals stay unvalidated.
+- 2026-12-01 P3.1: paper bot reads this run's `nfl_scan.json` and `derivs.json` (no second scan), splits 50 slots between full-game and validated derivative rungs, rests orders max(3c, 2 x uncertainty) from fair, and keeps each order's hourly fair-value history (start of P3.3). Polymarket US has no public trade history, so fills are judged from the last trade price each hour; this undercounts fills.
