@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scan_nfl.py', 'derivs.py', 'signals.py', 'paper_maker.py', 'volume_panel.py', 'coherence.py', 'pmus.py', 'alerts.py', '.github/workflows/scan.yml']
+    paths: ['scan_nfl.py', 'derivs.py', 'signals.py', 'paper_maker.py', 'volume_panel.py', 'coherence.py', 'pmus.py', 'props.py', 'alerts.py', '.github/workflows/scan.yml']
 permissions:
   contents: write
   issues: write
@@ -30,6 +30,10 @@ jobs:
       - id: derivs
         run: python derivs.py
         continue-on-error: true
+      - id: props
+        run: python props.py
+        continue-on-error: true
+        timeout-minutes: 8
       - id: paper
         run: python paper_maker.py
         continue-on-error: true
@@ -45,7 +49,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FAILED: >-
             ${{ steps.signals.outcome == 'failure' && 'signals' || '' }} ${{ steps.scan.outcome == 'failure' && 'scan' || '' }}
-            ${{ steps.derivs.outcome == 'failure' && 'derivs' || '' }} ${{ steps.paper.outcome == 'failure' && 'paper' || '' }}
+            ${{ steps.derivs.outcome == 'failure' && 'derivs' || '' }} ${{ steps.props.outcome == 'failure' && 'props' || '' }} ${{ steps.paper.outcome == 'failure' && 'paper' || '' }}
             ${{ steps.volume.outcome == 'failure' && 'volume' || '' }} ${{ steps.coherence.outcome == 'failure' && 'coherence' || '' }}
         run: |
           python alerts.py
@@ -66,3 +70,4 @@ jobs:
           git add out/*.json out/*.csv out/volume/*.csv out/alerts_issue data/games.csv
           git commit -m "scan $(date -u +%FT%H:%MZ)" || echo "nothing to save"
           git pull --rebase -X theirs -q && git push -q
+

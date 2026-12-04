@@ -16,8 +16,9 @@ import numpy as np, pandas as pd, requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, 'out', 'paper.json')
 SIZE = 100            # shares per paper order
-MAX_OPEN = 50         # cap on resting paper orders (each one costs a quote lookup per cycle)
-MARGIN = {'quotes': 0.015, 'model': 0.025}   # required distance from fair, by how the fair value was built
+MAX_OPEN = 60         # cap on resting paper orders (each one costs a quote lookup per cycle), split evenly by group
+GROUPS = ('full game', 'derivative', 'prop')
+MARGIN = {'quotes': 0.015, 'model': 0.025, 'kalshi': 0.03}   # required distance from fair, by how the fair value was built
 REBATE = 0.0125
 
 from pmus import bbo
@@ -44,6 +45,10 @@ def book():
             d = d[d.validated].copy()
             d['kind'] = d.family; d['fair_src'] = 'deriv model'; d['margin'] = np.maximum(0.03, 2 * d.unc); d['group'] = 'derivative'
             rows.append(d[['slug', 'game', 'label', 'kind', 'fair', 'fair_src', 'margin', 'bid', 'ask', 'tick', 'group']])
+    p = os.path.join(HERE, 'out', 'props.json')
+    if os.path.exists(p):
+        d = pd.DataFrame(json.load(open(p))['rows'])
+        if len(d): rows.append(d[['slug', 'game', 'label', 'kind', 'fair', 'fair_src', 'margin', 'bid', 'ask', 'tick', 'group']])
     B = pd.concat(rows).drop_duplicates('slug').set_index('slug')
     return B, meta
 
@@ -72,11 +77,12 @@ def cycle():
         dist = None if fair is None else ((fair - od['price']) if od['action'] == 'bid' else (od['price'] - fair))
         if start(od['game']) - now < 900: od.update(status='cancelled', why='kickoff', t_end=now)
         elif dist is None or dist < 0.6 * m: od.update(status='cancelled', why='fair moved', t_end=now)
-    # --- new orders: half the slots for full-game rungs, half for validated derivative rungs
+    # --- new orders: equal slots per group. Inventory cap (P3.5): one position per rung and side, so once a rung
+    # has filled on a side we do not post that side again (stops stacking the same bet).
     open_ = [x for x in st['orders'] if x['status'] == 'open']
-    open_keys = {(x['slug'], x['action']) for x in open_}
-    for group in ('full game', 'derivative'):
-        room = MAX_OPEN // 2 - sum(1 for x in open_ if x.get('group', 'full game') == group)
+    open_keys = {(x['slug'], x['action']) for x in st['orders'] if x['status'] in ('open', 'filled')}
+    for group in GROUPS:
+        room = MAX_OPEN // len(GROUPS) - sum(1 for x in open_ if x.get('group', 'full game') == group)
         cand = o[(o.group == group) & (o.kind != 'win') & o.fair.between(0.15, 0.85)].copy()
         cand['hrs'] = [(start(g) - now) / 3600 for g in cand.game]
         cand['near'] = (cand.fair - 0.5).abs()            # rungs near 50c are the ones that actually trade
@@ -104,7 +110,7 @@ def cycle():
         F = O[O.status == 'filled'].copy()
         summ.update(open=int((O.status == 'open').sum()), cancelled=int((O.status == 'cancelled').sum()), filled=len(F))
         O['group'] = O['group'].fillna('full game') if 'group' in O else 'full game'
-        summ['by_group'] = {g: dict(open=int(((O.status == 'open') & (O.group == g)).sum()), filled=int(((O.status == 'filled') & (O.group == g)).sum())) for g in ('full game', 'derivative')}
+        summ['by_group'] = {g: dict(open=int(((O.status == 'open') & (O.group == g)).sum()), filled=int(((O.status == 'filled') & (O.group == g)).sum())) for g in GROUPS}
         if len(F):
             sg = np.where(F.action == 'bid', 1, -1)
             F['edge_fill'] = sg * (F.fair_at_fill - F.price); F['edge_now'] = sg * (F.fair_last - F.price)

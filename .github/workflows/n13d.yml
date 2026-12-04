@@ -6,7 +6,7 @@ on:
       games: { description: 'games to sample', default: '60' }
   push:
     branches: [main]
-    paths: ['n13_trades.py', '.github/workflows/n13.yml']
+    paths: ['n13_trades.py', '.github/workflows/n13d.yml']
 permissions:
   contents: write
 concurrency: n13d
