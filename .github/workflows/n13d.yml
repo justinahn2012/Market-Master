@@ -1,0 +1,30 @@
+name: n13d
+# One-off research pull (N13 player props, maker test, 2026 trades). Public market data only.
+on:
+  workflow_dispatch:
+    inputs:
+      games: { description: 'games to sample', default: '60' }
+  push:
+    branches: [main]
+    paths: ['n13_trades.py', '.github/workflows/n13.yml']
+permissions:
+  contents: write
+concurrency: n13d
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install requests
+      - run: python n13_trades.py "${{ inputs.games || '60' }}" 320
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "edge-monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add out/n13/
+          git commit -m "n13 2026 prop trades $(date -u +%FT%H:%MZ)" || echo "nothing to save"
+          git pull --rebase -X theirs -q && git push -q
