@@ -2,8 +2,8 @@
 """Player-prop fair values for Polymarket US, using Kalshi as the price reference (N13, 2026-12-04).
 
 Polymarket US prop books are 8-18c wide; Kalshi's are 2-4c and agree with US where both are tight.
-Fair = Kalshi mid, shaded down for the over bias measured in N13 (2026 season, 134 games): from 40c up, overs
-hit 1-5 points less often than priced. Writes out/props.json (rows like derivs.json) for the paper bot.
+Fair = Kalshi mid, shaded down for the over bias measured in N13 (both seasons pooled): from 40c up, overs
+hit 1-3 points less often than priced. Writes out/props.json (rows like derivs.json) for the paper bot.
 Rungs need a Kalshi spread <= 4c, and the margin is max(3c, Kalshi spread).
 """
 import json, os, re, time
@@ -13,8 +13,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 GW = 'https://gateway.polymarket.us/v1'
 SERIES = {'KXNFLRECYDS': 'recyd', 'KXNFLRSHYDS': 'ryd', 'KXNFLPASSYDS': 'pyd', 'KXNFLREC': 'rec'}
-# over bias by Kalshi mid band (hit rate minus price, 2026 season, N13); applied as a shade on fair
-BIAS = [(0.40, 0.60, -0.021), (0.60, 0.75, -0.031), (0.75, 0.90, -0.012), (0.90, 1.00, -0.054)]
+# over bias by Kalshi mid band: hit rate minus price, both seasons pooled by rung count (N13: 2026 season 134 games,
+# 2025 sample 70 games; same direction in both, significant only in 2026). >=90c dropped: 2026 only, 239 rungs.
+BIAS = [(0.40, 0.60, -0.017), (0.60, 0.75, -0.028), (0.75, 0.90, -0.011)]
 MAX_KSPREAD = 0.04
 
 
