@@ -27,7 +27,7 @@ jobs:
         run: |
           python phase5_check.py
           python pmus_ws.py --league nfl --date 2026-12-06 --minutes 3 --out rec_test
-          python -c "import json,collections;L=[json.loads(l) for l in open('rec_test/pmusws_nfl_2026-12-06.jsonl')];print(collections.Counter(x['k'] for x in L));print(len({x.get('s') for x in L}),'markets with data');print([x['m'] for x in L if x['k']=='x'][:3])"
+          python -c "import json,collections;L=[json.loads(l) for l in open('rec_test/pmusws_nfl_2026-12-06.jsonl')];print(collections.Counter(x['k'] for x in L));print(len({x.get('s') for x in L}),'markets with data');print([x['m'] for x in L if x['k']=='x'][:3]);print([(x.get('c'),x.get('e')) for x in L if x['k']=='reconnect'])"
       - name: Save results
         if: always()
         run: |
