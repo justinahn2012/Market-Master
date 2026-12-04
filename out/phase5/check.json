@@ -1,5 +1,5 @@
 {
- "utc": "20261204T0608Z",
+ "utc": "20261204T0618Z",
  "keys_present": true,
  "account": {
   "/v1/account/balances": {
@@ -57,25 +57,25 @@
   "aec-nfl-buf-gb-2026-12-13",
   "aec-nfl-pit-jax-2026-12-14",
   "aec-nfl-sf-lac-2026-12-17",
-  "asc-nfl-dal-sea-2026-12-07-pos-6pt5",
   "asc-nfl-mia-den-2026-12-06-pos-16pt5",
   "asc-nfl-buf-ne-2026-12-06-neg-8pt5",
+  "asc-nfl-dal-sea-2026-12-07-pos-6pt5",
   "asc-nfl-was-ten-2026-12-06-neg-3pt5",
   "tsc-nfl-hou-pit-2026-12-06-total-37pt5",
+  "tsc-nfl-dal-sea-2026-12-07-total-51pt5",
+  "tsc-nfl-chi-mia-2026-12-13-total-38pt5",
   "tsc-nfl-mia-den-2026-12-06-total-36pt5",
   "tsc-nfl-gb-no-2026-12-06-total-43pt5",
   "asc-nfl-lac-tb-2026-12-06-pos-6pt5",
-  "tsc-nfl-dal-sea-2026-12-07-total-51pt5",
-  "asc-nfl-chi-mia-2026-12-13-neg-5pt5",
-  "asc-nfl-ten-det-2026-12-13-pos-4pt5"
+  "asc-nfl-det-atl-2026-12-06-neg-5pt5"
  ],
  "ws": {
-  "messages": 1383,
+  "messages": 772,
   "seconds": 300,
   "kinds": {
-   "marketData,requestId,subscriptionType": 1367,
-   "requestId,subscriptionType,trade": 16
+   "marketData,requestId,subscriptionType": 755,
+   "requestId,subscriptionType,trade": 17
   },
-  "file": "out/phase5/ws_20261204T0608Z.jsonl"
+  "file": "out/phase5/ws_20261204T0618Z.jsonl"
  }
 }
