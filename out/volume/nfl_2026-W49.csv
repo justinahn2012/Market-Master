@@ -12074,3 +12074,225 @@ t,game,family,slug,hours_to_kick,traded,oi,bid,ask
 1796386255,pit@jax,win,aec-nfl-pit-jax-2026-12-14,253.07,1940.94,540.79,0.275,0.285
 1796386255,atl@cle,win,aec-nfl-atl-cle-2026-12-13,221.82,876.05,231.9,0.47,0.48
 1796386255,nyg@sea,win,aec-nfl-nyg-sea-2026-12-13,225.23,1006.35,308.7,0.2575,0.27
+1796390003,was@ten,win,aec-nfl-was-ten-2026-12-06,52.78,77515.37,20050.21,0.655,0.6575
+1796390003,was@ten,spread,asc-nfl-was-ten-2026-12-06-neg-4pt5,52.78,24463.98,6899.7,0.46,0.465
+1796390003,was@ten,spread,asc-nfl-was-ten-2026-12-06-neg-5pt5,52.78,56056.33,15392.46,0.435,0.44
+1796390003,was@ten,spread,asc-nfl-was-ten-2026-12-06-neg-3pt5,52.78,3492.29,1579.53,0.5,0.505
+1796390003,was@ten,total,tsc-nfl-was-ten-2026-12-06-total-45pt5,52.78,40478.92,15192.38,0.415,0.42
+1796390003,was@ten,total,tsc-nfl-was-ten-2026-12-06-total-44pt5,52.78,14850.08,4569.03,0.435,0.44
+1796390003,was@ten,total,tsc-nfl-was-ten-2026-12-06-total-46pt5,52.78,33990.31,12291.73,0.385,0.395
+1796390003,was@ten,1h spread,asc-nfl-was-ten-2026-12-06-1h-neg-3pt5,52.78,0.0,0.0,0.45,0.47
+1796390003,was@ten,1h spread,asc-nfl-was-ten-2026-12-06-1h-neg-2pt5,52.78,0.0,0.0,0.51,0.53
+1796390003,was@ten,1h total,tsc-nfl-was-ten-2026-12-06-1h-23pt5,52.78,0.0,0.0,0.4,0.42
+1796390003,was@ten,1h total,tsc-nfl-was-ten-2026-12-06-1h-22pt5,52.78,0.0,0.0,0.46,0.49
+1796390003,was@ten,1q total,tsc-nfl-was-ten-2026-12-06-1q-7pt5,52.78,0.0,0.0,0.44,0.47
+1796390003,was@ten,fg team total,tsc-nfl-was-ten-2026-12-06-tt-was-25pt5,52.78,0.0,0.0,0.4,0.44
+1796390003,was@ten,1h team total,tsc-nfl-was-ten-2026-12-06-tt1h-was-12pt5,52.78,0.0,0.0,0.48,0.52
+1796390003,was@ten,fg team total,tsc-nfl-was-ten-2026-12-06-tt-ten-20pt5,52.78,380.0,95.0,0.43,0.46
+1796390003,was@ten,1h team total,tsc-nfl-was-ten-2026-12-06-tt1h-ten-9pt5,52.78,0.0,0.0,0.5,0.54
+1796390003,gb@no,win,aec-nfl-gb-no-2026-12-06,52.78,265626.44,65639.92,0.72,0.7225
+1796390003,gb@no,spread,asc-nfl-gb-no-2026-12-06-neg-6pt5,52.78,506170.56,206204.43,0.48,0.485
+1796390003,gb@no,spread,asc-nfl-gb-no-2026-12-06-neg-7pt5,52.78,135646.04,30232.08,0.405,0.41
+1796390003,gb@no,spread,asc-nfl-gb-no-2026-12-06-neg-5pt5,52.78,48047.27,23118.12,0.52,0.525
+1796390003,gb@no,total,tsc-nfl-gb-no-2026-12-06-total-43pt5,52.78,45.6,27.6,0.505,0.515
+1796390003,gb@no,total,tsc-nfl-gb-no-2026-12-06-total-42pt5,52.78,5528.97,1382.97,0.545,0.56
+1796390003,gb@no,total,tsc-nfl-gb-no-2026-12-06-total-44pt5,52.78,56.89,10.16,0.475,0.48
+1796390003,gb@no,1h spread,asc-nfl-gb-no-2026-12-06-1h-neg-4pt5,52.78,0.0,0.0,0.43,0.45
+1796390003,gb@no,1h spread,asc-nfl-gb-no-2026-12-06-1h-neg-3pt5,52.78,68.32,17.32,0.5,0.53
+1796390003,gb@no,1h total,tsc-nfl-gb-no-2026-12-06-1h-22pt5,52.78,0.0,0.0,0.47,0.49
+1796390003,gb@no,1h total,tsc-nfl-gb-no-2026-12-06-1h-21pt5,52.78,73.05,73.05,0.48,0.51
+1796390003,gb@no,1q total,tsc-nfl-gb-no-2026-12-06-1q-7pt5,52.78,0.0,0.0,0.47,0.5
+1796390003,gb@no,fg team total,tsc-nfl-gb-no-2026-12-06-tt-gb-25pt5,52.78,36.26,18.26,0.47,0.51
+1796390003,gb@no,1h team total,tsc-nfl-gb-no-2026-12-06-tt1h-gb-13pt5,52.78,0.0,0.0,0.45,0.48
+1796390003,gb@no,fg team total,tsc-nfl-gb-no-2026-12-06-tt-no-17pt5,52.78,712.0,148.0,0.5,0.54
+1796390003,gb@no,1h team total,tsc-nfl-gb-no-2026-12-06-tt1h-no-8pt5,52.78,0.0,0.0,0.51,0.55
+1796390003,sf@nyg,win,aec-nfl-sf-nyg-2026-12-06,52.78,316935.18,71886.07,0.725,0.7275
+1796390003,sf@nyg,spread,asc-nfl-sf-nyg-2026-12-06-neg-6pt5,52.78,46575.04,16518.09,0.51,0.515
+1796390003,sf@nyg,spread,asc-nfl-sf-nyg-2026-12-06-neg-5pt5,52.78,46542.65,10502.57,0.55,0.555
+1796390003,sf@nyg,spread,asc-nfl-sf-nyg-2026-12-06-neg-4pt5,52.78,15200.33,4547.09,0.57,0.575
+1796390003,sf@nyg,total,tsc-nfl-sf-nyg-2026-12-06-total-46pt5,52.78,141.47,86.47,0.485,0.49
+1796390003,sf@nyg,total,tsc-nfl-sf-nyg-2026-12-06-total-45pt5,52.78,39.93,13.93,0.525,0.535
+1796390003,sf@nyg,total,tsc-nfl-sf-nyg-2026-12-06-total-47pt5,52.78,472.47,95.47,0.445,0.46
+1796390003,sf@nyg,1h spread,asc-nfl-sf-nyg-2026-12-06-1h-neg-3pt5,52.78,0.0,0.0,0.51,0.53
+1796390003,sf@nyg,1h spread,asc-nfl-sf-nyg-2026-12-06-1h-neg-4pt5,52.78,0.0,0.0,0.45,0.47
+1796390003,sf@nyg,1h total,tsc-nfl-sf-nyg-2026-12-06-1h-23pt5,52.78,0.0,0.0,0.48,0.51
+1796390003,sf@nyg,1h total,tsc-nfl-sf-nyg-2026-12-06-1h-22pt5,52.78,0.0,0.0,0.54,0.57
+1796390003,sf@nyg,1q total,tsc-nfl-sf-nyg-2026-12-06-1q-7pt5,52.78,6.58,3.58,0.49,0.54
+1796390003,sf@nyg,fg team total,tsc-nfl-sf-nyg-2026-12-06-tt-sf-26pt5,52.78,311.01,140.01,0.5,0.53
+1796390003,sf@nyg,1h team total,tsc-nfl-sf-nyg-2026-12-06-tt1h-sf-13pt5,52.78,187.07,179.07,0.53,0.54
+1796390003,sf@nyg,fg team total,tsc-nfl-sf-nyg-2026-12-06-tt-nyg-20pt5,52.78,0.0,0.0,0.42,0.47
+1796390003,sf@nyg,1h team total,tsc-nfl-sf-nyg-2026-12-06-tt1h-nyg-9pt5,52.78,0.0,0.0,0.49,0.55
+1796390003,jax@chi,win,aec-nfl-jax-chi-2026-12-06,52.78,265799.31,45983.92,0.395,0.3975
+1796390003,jax@chi,spread,asc-nfl-jax-chi-2026-12-06-neg-1pt5,52.78,296.8,88.8,0.37,0.38
+1796390003,jax@chi,spread,asc-nfl-jax-chi-2026-12-06-neg-2pt5,52.78,526.99,134.83,0.335,0.355
+1796390003,jax@chi,spread,asc-nfl-jax-chi-2026-12-06-neg-3pt5,52.78,329.55,49.87,0.255,0.275
+1796390003,jax@chi,total,tsc-nfl-jax-chi-2026-12-06-total-46pt5,52.78,24233.31,5868.26,0.425,0.43
+1796390003,jax@chi,total,tsc-nfl-jax-chi-2026-12-06-total-45pt5,52.78,9428.61,4009.31,0.45,0.455
+1796390003,jax@chi,total,tsc-nfl-jax-chi-2026-12-06-total-47pt5,52.78,32083.41,8022.37,0.385,0.39
+1796390003,jax@chi,1h spread,asc-nfl-jax-chi-2026-12-06-1h-pos-2pt5,52.78,27.13,9.13,0.51,0.53
+1796390003,jax@chi,1h spread,asc-nfl-jax-chi-2026-12-06-1h-pos-1pt5,52.78,0.0,0.0,0.5,0.51
+1796390003,jax@chi,1h total,tsc-nfl-jax-chi-2026-12-06-1h-23pt5,52.78,7889.42,3957.42,0.4,0.41
+1796390003,jax@chi,1h total,tsc-nfl-jax-chi-2026-12-06-1h-21pt5,52.78,0.0,0.0,0.49,0.52
+1796390003,jax@chi,1q total,tsc-nfl-jax-chi-2026-12-06-1q-8pt5,52.78,0.0,0.0,0.45,0.49
+1796390003,jax@chi,fg team total,tsc-nfl-jax-chi-2026-12-06-tt-jax-21pt5,52.78,1672.91,418.91,0.44,0.46
+1796390003,jax@chi,1h team total,tsc-nfl-jax-chi-2026-12-06-tt1h-jax-9pt5,52.78,0.0,0.0,0.54,0.59
+1796390003,jax@chi,fg team total,tsc-nfl-jax-chi-2026-12-06-tt-chi-26pt5,52.78,0.0,0.0,0.37,0.41
+1796390003,jax@chi,1h team total,tsc-nfl-jax-chi-2026-12-06-tt1h-chi-13pt5,52.78,0.0,0.0,0.39,0.43
+1796390003,lac@tb,win,aec-nfl-lac-tb-2026-12-06,52.78,74889.76,19438.48,0.2725,0.275
+1796390003,lac@tb,spread,asc-nfl-lac-tb-2026-12-06-neg-1pt5,52.78,0.0,0.0,0.245,0.26
+1796390003,lac@tb,spread,asc-nfl-lac-tb-2026-12-06-neg-2pt5,52.78,0.0,0.0,0.225,0.24
+1796390003,lac@tb,spread,asc-nfl-lac-tb-2026-12-06-neg-3pt5,52.78,0.59,0.59,0.175,0.185
+1796390003,lac@tb,total,tsc-nfl-lac-tb-2026-12-06-total-40pt5,52.78,14264.5,7114.5,0.53,0.535
+1796390003,lac@tb,total,tsc-nfl-lac-tb-2026-12-06-total-41pt5,52.78,178.0,178.0,0.485,0.495
+1796390003,lac@tb,total,tsc-nfl-lac-tb-2026-12-06-total-39pt5,52.78,4520.71,2260.71,0.56,0.575
+1796390003,lac@tb,1h spread,asc-nfl-lac-tb-2026-12-06-1h-pos-3pt5,52.78,0.0,0.0,0.47,0.49
+1796390003,lac@tb,1h spread,asc-nfl-lac-tb-2026-12-06-1h-pos-4pt5,52.78,0.0,0.0,0.55,0.57
+1796390003,lac@tb,1h total,tsc-nfl-lac-tb-2026-12-06-1h-20pt5,52.78,0.0,0.0,0.46,0.49
+1796390003,lac@tb,1h total,tsc-nfl-lac-tb-2026-12-06-1h-19pt5,52.78,0.0,0.0,0.57,0.59
+1796390003,lac@tb,1q total,tsc-nfl-lac-tb-2026-12-06-1q-7pt5,52.78,0.0,0.0,0.43,0.48
+1796390003,lac@tb,fg team total,tsc-nfl-lac-tb-2026-12-06-tt-lac-16pt5,52.78,0.0,0.0,0.52,0.56
+1796390003,lac@tb,1h team total,tsc-nfl-lac-tb-2026-12-06-tt1h-lac-7pt5,52.78,0.0,0.0,0.43,0.51
+1796390003,lac@tb,fg team total,tsc-nfl-lac-tb-2026-12-06-tt-tb-23pt5,52.78,0.0,0.0,0.5,0.54
+1796390003,lac@tb,1h team total,tsc-nfl-lac-tb-2026-12-06-tt1h-tb-11pt5,52.78,0.0,0.0,0.5,0.63
+1796390003,det@atl,win,aec-nfl-det-atl-2026-12-06,52.78,103770.07,22898.19,0.69,0.6925
+1796390003,det@atl,spread,asc-nfl-det-atl-2026-12-06-neg-5pt5,52.78,168513.68,51010.4,0.49,0.495
+1796390003,det@atl,spread,asc-nfl-det-atl-2026-12-06-neg-4pt5,52.78,8005.78,2140.93,0.52,0.525
+1796390003,det@atl,spread,asc-nfl-det-atl-2026-12-06-neg-6pt5,52.78,8015.93,6119.29,0.445,0.45
+1796390003,det@atl,total,tsc-nfl-det-atl-2026-12-06-total-54pt5,52.78,28944.38,17002.27,0.515,0.525
+1796390003,det@atl,total,tsc-nfl-det-atl-2026-12-06-total-53pt5,52.78,23435.0,11789.0,0.54,0.545
+1796390003,det@atl,total,tsc-nfl-det-atl-2026-12-06-total-52pt5,52.78,40568.12,16700.06,0.57,0.58
+1796390003,det@atl,1h spread,asc-nfl-det-atl-2026-12-06-1h-neg-3pt5,52.78,91.32,91.32,0.5,0.52
+1796390003,det@atl,1h spread,asc-nfl-det-atl-2026-12-06-1h-neg-4pt5,52.78,0.0,0.0,0.43,0.45
+1796390003,det@atl,1h total,tsc-nfl-det-atl-2026-12-06-1h-26pt5,52.78,20.96,5.96,0.53,0.56
+1796390003,det@atl,1h total,tsc-nfl-det-atl-2026-12-06-1h-25pt5,52.78,0.0,0.0,0.56,0.59
+1796390003,det@atl,1q total,tsc-nfl-det-atl-2026-12-06-1q-9pt5,52.78,0.0,0.0,0.58,0.63
+1796390003,det@atl,fg team total,tsc-nfl-det-atl-2026-12-06-tt-det-30pt5,52.78,100.36,44.36,0.5,0.52
+1796390003,det@atl,1h team total,tsc-nfl-det-atl-2026-12-06-tt1h-det-14pt5,52.78,0.0,0.0,0.47,0.51
+1796390003,det@atl,fg team total,tsc-nfl-det-atl-2026-12-06-tt-atl-23pt5,52.78,330.08,144.98,0.54,0.56
+1796390003,det@atl,1h team total,tsc-nfl-det-atl-2026-12-06-tt1h-atl-10pt5,52.78,0.0,0.0,0.48,0.52
+1796390003,cin@cle,win,aec-nfl-cin-cle-2026-12-06,52.78,132622.09,24541.31,0.7625,0.765
+1796390003,cin@cle,spread,asc-nfl-cin-cle-2026-12-06-neg-6pt5,52.78,18620.73,6447.62,0.55,0.555
+1796390003,cin@cle,spread,asc-nfl-cin-cle-2026-12-06-neg-7pt5,52.78,99382.32,58517.38,0.48,0.49
+1796390003,cin@cle,spread,asc-nfl-cin-cle-2026-12-06-neg-5pt5,52.78,896.66,222.12,0.585,0.59
+1796390003,cin@cle,total,tsc-nfl-cin-cle-2026-12-06-total-43pt5,52.78,74503.15,27655.35,0.45,0.455
+1796390003,cin@cle,total,tsc-nfl-cin-cle-2026-12-06-total-41pt5,52.78,182326.64,84806.81,0.525,0.53
+1796390003,cin@cle,total,tsc-nfl-cin-cle-2026-12-06-total-44pt5,52.78,13144.82,6378.44,0.415,0.425
+1796390003,cin@cle,1h spread,asc-nfl-cin-cle-2026-12-06-1h-neg-3pt5,52.78,0.0,0.0,0.54,0.56
+1796390003,cin@cle,1h spread,asc-nfl-cin-cle-2026-12-06-1h-neg-4pt5,52.78,0.0,0.0,0.48,0.5
+1796390003,cin@cle,1h total,tsc-nfl-cin-cle-2026-12-06-1h-20pt5,52.78,0.0,0.0,0.49,0.52
+1796390003,cin@cle,1h total,tsc-nfl-cin-cle-2026-12-06-1h-22pt5,52.78,0.0,0.0,0.45,0.48
+1796390003,cin@cle,1q total,tsc-nfl-cin-cle-2026-12-06-1q-8pt5,52.78,0.0,0.0,0.44,0.48
+1796390003,cin@cle,fg team total,tsc-nfl-cin-cle-2026-12-06-tt-cin-23pt5,52.78,0.0,0.0,0.55,0.6
+1796390003,cin@cle,1h team total,tsc-nfl-cin-cle-2026-12-06-tt1h-cin-13pt5,52.78,0.0,0.0,0.46,0.5
+1796390003,cin@cle,fg team total,tsc-nfl-cin-cle-2026-12-06-tt-cle-17pt5,52.78,0.0,0.0,0.43,0.46
+1796390003,cin@cle,1h team total,tsc-nfl-cin-cle-2026-12-06-tt1h-cle-7pt5,52.78,0.0,0.0,0.45,0.5
+1796390003,phi@ari,win,aec-nfl-phi-ari-2026-12-06,55.86,42027.56,7796.52,0.665,0.6675
+1796390003,phi@ari,spread,asc-nfl-phi-ari-2026-12-06-neg-4pt5,55.86,26047.97,5931.87,0.485,0.49
+1796390003,phi@ari,spread,asc-nfl-phi-ari-2026-12-06-neg-5pt5,55.86,20.04,10.04,0.46,0.465
+1796390003,phi@ari,spread,asc-nfl-phi-ari-2026-12-06-neg-3pt5,55.86,26298.35,4996.96,0.53,0.54
+1796390003,phi@ari,total,tsc-nfl-phi-ari-2026-12-06-total-38pt5,55.86,2431.47,785.29,0.47,0.475
+1796390003,phi@ari,total,tsc-nfl-phi-ari-2026-12-06-total-37pt5,55.86,58992.9,28452.63,0.51,0.52
+1796390003,phi@ari,total,tsc-nfl-phi-ari-2026-12-06-total-39pt5,55.86,698.0,349.0,0.445,0.455
+1796390003,phi@ari,1h spread,asc-nfl-phi-ari-2026-12-06-1h-neg-3pt5,55.86,0.0,0.0,0.44,0.46
+1796390003,phi@ari,1h spread,asc-nfl-phi-ari-2026-12-06-1h-neg-2pt5,55.86,0.0,0.0,0.51,0.53
+1796390003,phi@ari,1h total,tsc-nfl-phi-ari-2026-12-06-1h-19pt5,55.86,0.0,0.0,0.5,0.52
+1796390003,phi@ari,1h total,tsc-nfl-phi-ari-2026-12-06-1h-18pt5,55.86,0.0,0.0,0.51,0.57
+1796390003,phi@ari,1q total,tsc-nfl-phi-ari-2026-12-06-1q-7pt5,55.86,0.0,0.0,0.37,0.43
+1796390003,phi@ari,fg team total,tsc-nfl-phi-ari-2026-12-06-tt-phi-21pt5,55.86,273.67,91.67,0.48,0.52
+1796390003,phi@ari,1h team total,tsc-nfl-phi-ari-2026-12-06-tt1h-phi-10pt5,55.86,1.75,1.75,0.41,0.49
+1796390003,phi@ari,fg team total,tsc-nfl-phi-ari-2026-12-06-tt-ari-16pt5,55.86,0.0,0.0,0.48,0.53
+1796390003,phi@ari,1h team total,tsc-nfl-phi-ari-2026-12-06-tt1h-ari-7pt5,55.86,0.0,0.0,0.45,0.52
+1796390003,mia@den,win,aec-nfl-mia-den-2026-12-06,55.86,354388.94,65100.32,0.0825,0.085
+1796390003,mia@den,spread,asc-nfl-mia-den-2026-12-06-neg-1pt5,55.86,5.0,5.0,0.055,0.075
+1796390003,mia@den,spread,asc-nfl-mia-den-2026-12-06-neg-2pt5,55.86,0.0,0.0,0.045,0.07
+1796390003,mia@den,spread,asc-nfl-mia-den-2026-12-06-neg-3pt5,55.86,0.0,0.0,0.04,0.06
+1796390003,mia@den,total,tsc-nfl-mia-den-2026-12-06-total-36pt5,55.86,13139.04,2095.04,0.495,0.5
+1796390003,mia@den,total,tsc-nfl-mia-den-2026-12-06-total-35pt5,55.86,94.31,27.0,0.52,0.54
+1796390003,mia@den,total,tsc-nfl-mia-den-2026-12-06-total-34pt5,55.86,4490.31,2245.31,0.555,0.57
+1796390003,mia@den,1h spread,asc-nfl-mia-den-2026-12-06-1h-pos-7pt5,55.86,0.0,0.0,0.46,0.48
+1796390003,mia@den,1h spread,asc-nfl-mia-den-2026-12-06-1h-pos-8pt5,55.86,0.0,0.0,0.48,0.49
+1796390003,mia@den,1h total,tsc-nfl-mia-den-2026-12-06-1h-19pt5,55.86,0.0,0.0,0.49,0.52
+1796390003,mia@den,1h total,tsc-nfl-mia-den-2026-12-06-1h-18pt5,55.86,0.0,0.0,0.52,0.54
+1796390003,mia@den,1q total,tsc-nfl-mia-den-2026-12-06-1q-7pt5,55.86,0.0,0.0,0.37,0.41
+1796390003,mia@den,fg team total,tsc-nfl-mia-den-2026-12-06-tt-mia-10pt5,55.86,7173.0,3585.0,0.42,0.43
+1796390003,mia@den,1h team total,tsc-nfl-mia-den-2026-12-06-tt1h-mia-6pt5,55.86,0.0,0.0,0.37,0.39
+1796390003,mia@den,fg team total,tsc-nfl-mia-den-2026-12-06-tt-den-23pt5,55.86,0.0,0.0,0.59,0.64
+1796390003,mia@den,1h team total,tsc-nfl-mia-den-2026-12-06-tt1h-den-13pt5,55.86,0.0,0.0,0.5,0.54
+1796390003,buf@ne,win,aec-nfl-buf-ne-2026-12-06,56.19,236824.12,41829.26,0.805,0.81
+1796390003,buf@ne,spread,asc-nfl-buf-ne-2026-12-06-neg-9pt5,56.19,2844.8,940.42,0.48,0.485
+1796390003,buf@ne,spread,asc-nfl-buf-ne-2026-12-06-neg-8pt5,56.19,2690.22,1385.22,0.5,0.505
+1796390003,buf@ne,spread,asc-nfl-buf-ne-2026-12-06-neg-10pt5,56.19,3081.72,959.03,0.435,0.44
+1796390003,buf@ne,total,tsc-nfl-buf-ne-2026-12-06-total-43pt5,56.19,18526.91,9062.83,0.52,0.53
+1796390003,buf@ne,total,tsc-nfl-buf-ne-2026-12-06-total-42pt5,56.19,3154.35,1457.35,0.555,0.565
+1796390003,buf@ne,total,tsc-nfl-buf-ne-2026-12-06-total-41pt5,56.19,0.0,0.0,0.58,0.595
+1796390003,buf@ne,1h spread,asc-nfl-buf-ne-2026-12-06-1h-neg-6pt5,56.19,1043.39,287.39,0.49,0.5
+1796390003,buf@ne,1h spread,asc-nfl-buf-ne-2026-12-06-1h-neg-5pt5,56.19,0.0,0.0,0.51,0.56
+1796390003,buf@ne,1h total,tsc-nfl-buf-ne-2026-12-06-1h-22pt5,56.19,12.24,3.24,0.5,0.53
+1796390003,buf@ne,1h total,tsc-nfl-buf-ne-2026-12-06-1h-21pt5,56.19,0.0,0.0,0.51,0.54
+1796390003,buf@ne,1q total,tsc-nfl-buf-ne-2026-12-06-1q-7pt5,56.19,0.0,0.0,0.47,0.52
+1796390003,buf@ne,fg team total,tsc-nfl-buf-ne-2026-12-06-tt-buf-27pt5,56.19,90.96,18.96,0.46,0.49
+1796390003,buf@ne,1h team total,tsc-nfl-buf-ne-2026-12-06-tt1h-buf-13pt5,56.19,42.76,42.76,0.51,0.55
+1796390003,buf@ne,fg team total,tsc-nfl-buf-ne-2026-12-06-tt-ne-16pt5,56.19,2194.0,1096.0,0.52,0.53
+1796390003,buf@ne,1h team total,tsc-nfl-buf-ne-2026-12-06-tt1h-ne-7pt5,56.19,0.0,0.0,0.44,0.48
+1796390003,car@min,win,aec-nfl-car-min-2026-12-06,56.19,72973.58,13864.73,0.26,0.265
+1796390003,car@min,spread,asc-nfl-car-min-2026-12-06-neg-1pt5,56.19,0.0,0.0,0.22,0.24
+1796390003,car@min,spread,asc-nfl-car-min-2026-12-06-neg-2pt5,56.19,159.85,33.85,0.23,0.235
+1796390003,car@min,spread,asc-nfl-car-min-2026-12-06-neg-3pt5,56.19,0.0,0.0,0.17,0.175
+1796390003,car@min,total,tsc-nfl-car-min-2026-12-06-total-43pt5,56.19,10160.65,2500.69,0.525,0.53
+1796390003,car@min,total,tsc-nfl-car-min-2026-12-06-total-44pt5,56.19,2987.91,2975.91,0.49,0.495
+1796390003,car@min,total,tsc-nfl-car-min-2026-12-06-total-45pt5,56.19,0.0,0.0,0.45,0.465
+1796390003,car@min,1h spread,asc-nfl-car-min-2026-12-06-1h-pos-3pt5,56.19,0.0,0.0,0.46,0.47
+1796390003,car@min,1h spread,asc-nfl-car-min-2026-12-06-1h-pos-4pt5,56.19,0.0,0.0,0.52,0.53
+1796390003,car@min,1h total,tsc-nfl-car-min-2026-12-06-1h-22pt5,56.19,0.0,0.0,0.49,0.51
+1796390003,car@min,1h total,tsc-nfl-car-min-2026-12-06-1h-21pt5,56.19,0.0,0.0,0.5,0.52
+1796390003,car@min,1q total,tsc-nfl-car-min-2026-12-06-1q-7pt5,56.19,0.0,0.0,0.47,0.51
+1796390003,car@min,fg team total,tsc-nfl-car-min-2026-12-06-tt-car-19pt5,56.19,308.4,154.4,0.44,0.47
+1796390003,car@min,1h team total,tsc-nfl-car-min-2026-12-06-tt1h-car-9pt5,56.19,0.0,0.0,0.46,0.5
+1796390003,car@min,fg team total,tsc-nfl-car-min-2026-12-06-tt-min-23pt5,56.19,0.0,0.0,0.58,0.62
+1796390003,car@min,1h team total,tsc-nfl-car-min-2026-12-06-tt1h-min-13pt5,56.19,0.0,0.0,0.48,0.5
+1796390003,hou@pit,win,aec-nfl-hou-pit-2026-12-06,60.11,174018.27,30627.7,0.545,0.55
+1796390003,hou@pit,spread,asc-nfl-hou-pit-2026-12-06-neg-2pt5,60.11,21499.35,5161.61,0.49,0.495
+1796390003,hou@pit,spread,asc-nfl-hou-pit-2026-12-06-neg-1pt5,60.11,72.36,18.36,0.52,0.525
+1796390003,hou@pit,spread,asc-nfl-hou-pit-2026-12-06-neg-3pt5,60.11,25596.11,11561.97,0.405,0.41
+1796390003,hou@pit,total,tsc-nfl-hou-pit-2026-12-06-total-39pt5,60.11,32894.46,15014.29,0.44,0.445
+1796390003,hou@pit,total,tsc-nfl-hou-pit-2026-12-06-total-40pt5,60.11,17304.86,4160.86,0.4,0.41
+1796390003,hou@pit,total,tsc-nfl-hou-pit-2026-12-06-total-37pt5,60.11,13087.69,8477.69,0.5,0.51
+1796390003,hou@pit,1h spread,asc-nfl-hou-pit-2026-12-06-1h-neg-1pt5,60.11,0.0,0.0,0.45,0.47
+1796390003,hou@pit,1h spread,asc-nfl-hou-pit-2026-12-06-1h-neg-2pt5,60.11,0.0,0.0,0.44,0.46
+1796390003,hou@pit,1h total,tsc-nfl-hou-pit-2026-12-06-1h-18pt5,60.11,0.0,0.0,0.52,0.55
+1796390003,hou@pit,1h total,tsc-nfl-hou-pit-2026-12-06-1h-20pt5,60.11,31.22,16.22,0.39,0.42
+1796390003,hou@pit,1q total,tsc-nfl-hou-pit-2026-12-06-1q-7pt5,60.11,0.0,0.0,0.39,0.43
+1796390003,hou@pit,fg team total,tsc-nfl-hou-pit-2026-12-06-tt-hou-20pt5,60.11,380.0,190.0,0.44,0.46
+1796390003,hou@pit,1h team total,tsc-nfl-hou-pit-2026-12-06-tt1h-hou-9pt5,60.11,0.0,0.0,0.52,0.56
+1796390003,hou@pit,fg team total,tsc-nfl-hou-pit-2026-12-06-tt-pit-19pt5,60.11,0.0,0.0,0.44,0.49
+1796390003,hou@pit,1h team total,tsc-nfl-hou-pit-2026-12-06-tt1h-pit-9pt5,60.11,0.0,0.0,0.47,0.51
+1796390003,dal@sea,win,aec-nfl-dal-sea-2026-12-07,84.03,147612.29,30457.4,0.275,0.28
+1796390003,dal@sea,spread,asc-nfl-dal-sea-2026-12-07-neg-1pt5,84.03,1209.46,403.46,0.225,0.245
+1796390003,dal@sea,spread,asc-nfl-dal-sea-2026-12-07-neg-2pt5,84.03,0.0,0.0,0.205,0.24
+1796390003,dal@sea,spread,asc-nfl-dal-sea-2026-12-07-neg-3pt5,84.03,234.79,117.79,0.165,0.18
+1796390003,dal@sea,total,tsc-nfl-dal-sea-2026-12-07-total-51pt5,84.03,52615.9,32401.64,0.495,0.5
+1796390003,dal@sea,total,tsc-nfl-dal-sea-2026-12-07-total-52pt5,84.03,216.0,108.0,0.465,0.48
+1796390003,dal@sea,total,tsc-nfl-dal-sea-2026-12-07-total-53pt5,84.03,1856.0,928.0,0.445,0.46
+1796390003,dal@sea,1h spread,asc-nfl-dal-sea-2026-12-07-1h-pos-3pt5,84.03,0.0,0.0,0.45,0.49
+1796390003,dal@sea,1h spread,asc-nfl-dal-sea-2026-12-07-1h-pos-4pt5,84.03,0.0,0.0,0.52,0.55
+1796390003,dal@sea,1h total,tsc-nfl-dal-sea-2026-12-07-1h-25pt5,84.03,0.0,0.0,0.52,0.56
+1796390003,dal@sea,1h total,tsc-nfl-dal-sea-2026-12-07-1h-26pt5,84.03,36.13,9.13,0.48,0.53
+1796390003,dal@sea,1q total,tsc-nfl-dal-sea-2026-12-07-1q-8pt5,84.03,0.0,0.0,0.58,0.63
+1796390003,dal@sea,fg team total,tsc-nfl-dal-sea-2026-12-07-tt-dal-23pt5,84.03,0.0,0.0,0.43,0.47
+1796390003,dal@sea,1h team total,tsc-nfl-dal-sea-2026-12-07-tt1h-dal-10pt5,84.03,0.0,0.0,0.43,0.47
+1796390003,dal@sea,fg team total,tsc-nfl-dal-sea-2026-12-07-tt-sea-28pt5,84.03,1.97,1.97,0.53,0.57
+1796390003,dal@sea,1h team total,tsc-nfl-dal-sea-2026-12-07-tt1h-sea-14pt5,84.03,252.82,84.82,0.47,0.5
+1796390003,min@ne,win,aec-nfl-min-ne-2026-12-10,156.03,2342.81,482.08,0.7175,0.72
+1796390003,tb@bal,win,aec-nfl-tb-bal-2026-12-13,220.78,3036.93,821.81,0.445,0.4525
+1796390003,hou@was,win,aec-nfl-hou-was-2026-12-13,220.78,2108.24,654.72,0.54,0.5475
+1796390003,den@nyj,win,aec-nfl-den-nyj-2026-12-13,220.78,1837.15,463.15,0.6125,0.6275
+1796390003,chi@mia,win,aec-nfl-chi-mia-2026-12-13,220.78,3839.24,1401.04,0.9025,0.9075
+1796390003,no@car,win,aec-nfl-no-car-2026-12-13,220.78,384.25,187.25,0.2625,0.29
+1796390003,ten@det,win,aec-nfl-ten-det-2026-12-13,220.78,25557.2,7632.6,0.135,0.1375
+1796390003,lac@lv,win,aec-nfl-lac-lv-2026-12-13,223.86,2564.34,909.13,0.365,0.38
+1796390003,kc@cin,win,aec-nfl-kc-cin-2026-12-13,220.78,3176.35,1383.83,0.495,0.4975
+1796390003,buf@gb,win,aec-nfl-buf-gb-2026-12-13,228.11,1485.61,756.16,0.59,0.6175
+1796390003,ind@phi,win,aec-nfl-ind-phi-2026-12-13,220.78,786.54,289.24,0.365,0.3675
+1796390003,pit@jax,win,aec-nfl-pit-jax-2026-12-14,252.03,1940.94,540.79,0.2725,0.2875
+1796390003,atl@cle,win,aec-nfl-atl-cle-2026-12-13,220.78,876.05,231.9,0.4675,0.48
+1796390003,nyg@sea,win,aec-nfl-nyg-sea-2026-12-13,224.19,1006.35,308.7,0.2575,0.2675
