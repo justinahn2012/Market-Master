@@ -27,10 +27,34 @@ def top(levels, n=3):
     return [[float(x['px']['value']), float(x['qty'])] for x in (levels or [])[:n]]
 
 
+PER_CONN = 500        # the server allows 10 subscriptions per connection: 5 x 100 slugs, book + trades
+MAX_SLUGS = 6000      # keep core markets first; player props (astatc-) last
+
+
+PROPS = False         # player-stat markets (astatc-): ~10x the messages; off unless --props
+LAST = {}             # slug -> last written top of book, to skip unchanged updates
+
+
+def order(slugs):
+    if not PROPS: slugs = [s for s in slugs if not s.startswith('astatc-')]
+    rank = lambda s: (s.startswith('astatc-'), s)
+    return sorted(slugs, key=rank)[:MAX_SLUGS]
+
+
 async def run(slugs, fn, until):
+    slugs = order(slugs)
+    groups = [slugs[i:i + PER_CONN] for i in range(0, len(slugs), PER_CONN)]
+    f = open(fn, 'a')
+    ns = await asyncio.gather(*(conn(g, f, until, k) for k, g in enumerate(groups)))
+    f.close()
+    return sum(ns)
+
+
+async def conn(slugs, f, until, cid):
     import websockets
     path = '/v1/ws/markets'; n = 0
-    with open(fn, 'a') as f:
+    if True:
+        await asyncio.sleep(cid * 0.5)
         while time.time() < until:
             try:
                 async with websockets.connect(A.WS + path, additional_headers=A.headers('GET', path), max_size=2**24) as ws:
@@ -48,16 +72,19 @@ async def run(slugs, fn, until):
                             m = d['marketData']
                             rec = dict(t=t, k='b', s=m['marketSlug'], b=top(m.get('bids')), a=top(m.get('offers')),
                                        v=(m.get('stats') or {}).get('sharesTraded'), st=m.get('state'))
+                            key = (str(rec['b']), str(rec['a']), rec['st'])
+                            if LAST.get(rec['s']) == key: continue
+                            LAST[rec['s']] = key
                         elif 'trade' in d:
                             m = d['trade']
                             rec = dict(t=t, k='t', s=m['marketSlug'], p=float(m['price']['value']), q=float(m['quantity']['value']),
                                        ts=m.get('tradeTime'), ag=(m.get('taker') or {}).get('side'), id=m.get('id'))
                         else:
-                            rec = dict(t=t, k='x', m=str(d)[:300])
+                            rec = dict(t=t, k='x', c=cid, m=str(d)[:300])
                         f.write(json.dumps(rec, separators=(',', ':')) + '\n'); n += 1
                         if n % 500 == 0: f.flush()
             except Exception as e:
-                f.write(json.dumps(dict(t=time.time(), k='reconnect', e=f'{type(e).__name__}: {str(e)[:150]}')) + '\n'); f.flush()
+                f.write(json.dumps(dict(t=time.time(), k='reconnect', c=cid, e=f'{type(e).__name__}: {str(e)[:150]}')) + '\n'); f.flush()
                 await asyncio.sleep(3)
     return n
 
@@ -66,7 +93,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--league', default='nfl'); ap.add_argument('--date', required=True)
     ap.add_argument('--minutes', type=float, default=240); ap.add_argument('--out', default='rec')
+    ap.add_argument('--props', action='store_true')
     a = ap.parse_args()
+    global PROPS; PROPS = a.props
     if not A.have_keys():
         print('no PMUS keys; skipping real-time leg'); return
     os.makedirs(a.out, exist_ok=True)

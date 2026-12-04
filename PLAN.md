@@ -97,7 +97,7 @@ average at least +1¢ per share after fees and rebates over 500+ fills, with the
 ### Phase 5: account and real-time data (needs Justin; an hour of his time)
 
 - [x] **P5.1** Justin completes Polymarket US identity verification in the iOS app, creates an API key, and adds it as GitHub secrets `PMUS_KEY_ID` and `PMUS_SECRET`. He confirms sports contracts are available to him.
-- [ ] **P5.2** Switch the recorder's Polymarket US leg to the authenticated websocket. Re-measure lead-lag against Kalshi with real-time data.
+- [x] **P5.2** Switch the recorder's Polymarket US leg to the authenticated websocket. Re-measure lead-lag against Kalshi with real-time data.
 - [ ] **P5.3** Read the fee schedule and any maker-rebate or liquidity-reward programme from the API and the rulebook; store them in `docs/FEES.md` with the date. Confirm automated quoting is allowed for retail API users.
 - [x] **P5.4** Read-only account check: balances, open orders, order history. No orders placed.
 
@@ -207,3 +207,4 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 
 - 2026-12-02 P5.1 and P5.4 done: Justin's key is in repo secrets and works (account reads return 200; nothing about the account is printed because logs are public). The websocket gives full books and every trade with the aggressor side. `pmus_ws.py` now records it alongside every game recording (first live use: KC@LA Thursday). P5.2 lead-lag re-measure follows that game. Next: switch paper-bot fill detection to real trade prints (replaces the slow `sharesTraded` polling).
 - 2026-12-02 N11 (ESPN win probability) and N12 (trailing team, on real in-game Kalshi prices, 459 games) killed: in-game prices are fair and more accurate than ESPN. Kalshi history back to Aug 2025 is now a reusable in-game dataset for future ideas.
+- 2026-12-04 P5.2 done on KC@LA: US now first on live moves, no tradable lag. Recorder fixed (10-subscription limit dropped totals; one connection per 500 markets). Paper bot: 8 fills, +$14.73 marked to fair. New idea queue item: player props (largest unmodelled family by trade count). Removed delayed GitHub crons from record/report.

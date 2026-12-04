@@ -26,8 +26,8 @@ jobs:
           WS_SECONDS: ${{ inputs.seconds || '300' }}
         run: |
           python phase5_check.py
-          python pmus_ws.py --league nfl --date 2026-12-03 --minutes 3 --out rec_test
-          python -c "import json,collections;L=[json.loads(l) for l in open('rec_test/pmusws_nfl_2026-12-03.jsonl')];print(collections.Counter(x['k'] for x in L));print(len({x.get('s') for x in L}),'markets with data')"
+          python pmus_ws.py --league nfl --date 2026-12-06 --minutes 3 --out rec_test
+          python -c "import json,collections;L=[json.loads(l) for l in open('rec_test/pmusws_nfl_2026-12-06.jsonl')];print(collections.Counter(x['k'] for x in L));print(len({x.get('s') for x in L}),'markets with data');print([x['m'] for x in L if x['k']=='x'][:3])"
       - name: Save results
         if: always()
         run: |

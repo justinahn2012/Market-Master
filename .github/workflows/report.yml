@@ -1,8 +1,6 @@
 name: report
 # Weekly plain-words report, Tuesdays 15:10 UTC (7:10am PT), committed to reports/ and posted to the alerts issue.
 on:
-  schedule:
-    - cron: '10 15 * * 2'
   workflow_dispatch:
 permissions:
   contents: write
