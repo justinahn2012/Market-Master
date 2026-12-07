@@ -77,6 +77,22 @@ def cycle():
         dist = None if fair is None else ((fair - od['price']) if od['action'] == 'bid' else (od['price'] - fair))
         if start(od['game']) - now < 900: od.update(status='cancelled', why='kickoff', t_end=now)
         elif dist is None or dist < 0.6 * m: od.update(status='cancelled', why='fair moved', t_end=now)
+    # --- settlement: filled orders keep status 'filled' and gain settle (final price of the quoted side) and pnl
+    # once Polymarket US marks the market resolved
+    todo = [od for od in st['orders'] if od['status'] == 'filled' and 'settle' not in od and (od['game'] not in meta or now > start(od['game']) + 3 * 3600)]
+    for i in range(0, len(todo), 50):
+        part = todo[i:i + 50]
+        try:
+            ms = s.get('https://gateway.polymarket.us/v1/markets?limit=100&' + '&'.join(f'slug={x["slug"]}' for x in part), timeout=40).json().get('markets', [])
+        except Exception:
+            continue
+        res = {m['slug']: m for m in ms if m.get('status') == 'MARKET_STATUS_RESOLVED'}
+        for od in part:
+            m = res.get(od['slug'])
+            if not m: continue
+            v = float(json.loads(m['outcomePrices'])[0])
+            sg = 1 if od['action'] == 'bid' else -1
+            od.update(settle=v, pnl=round(sg * (v - od['price']) * od['fill_size'] + REBATE * od['price'] * (1 - od['price']) * od['fill_size'], 4), t_settle=now)
     # --- new orders: equal slots per group. Inventory cap (P3.5): one position per rung and side, so once a rung
     # has filled on a side we do not post that side again (stops stacking the same bet).
     open_ = [x for x in st['orders'] if x['status'] == 'open']
@@ -117,6 +133,11 @@ def cycle():
             reb = REBATE * F.price * (1 - F.price)
             summ.update(avg_edge_at_fill=round(float(F.edge_fill.mean()), 4), avg_edge_latest=round(float(F.edge_now.mean()), 4),
                         paper_pnl=round(float(((F.edge_now + reb) * F.fill_size).sum()), 2), shares=float(F.fill_size.sum()))
+            if 'pnl' in F and F.pnl.notna().any():
+                S = F[F.pnl.notna()]
+                summ['settled'] = dict(orders=len(S), shares=float(S.fill_size.sum()), pnl=round(float(S.pnl.sum()), 2),
+                                       marked_at_close=round(float(((S.edge_now + REBATE * S.price * (1 - S.price)) * S.fill_size).sum()), 2),
+                                       by_group={g: dict(orders=int((S.group.fillna('full game') == g).sum()), pnl=round(float(S[S.group.fillna('full game') == g].pnl.sum()), 2)) for g in GROUPS})
     st['log'] = (st['log'] + [summ])[-2000:]; st['summary'] = summ
     json.dump(st, open(STATE, 'w'))
     return summ
