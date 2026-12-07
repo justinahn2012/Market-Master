@@ -343,3 +343,49 @@ t,game,family,slug,hours_to_kick,traded,oi,bid,ask
 1796613088,pit@jax,win,aec-nfl-pit-jax-2026-12-14,190.06,7692.38,1639.76,0.2925,0.295
 1796613088,atl@cle,win,aec-nfl-atl-cle-2026-12-13,158.81,4152.57,927.04,0.3425,0.35
 1796613088,nyg@sea,win,aec-nfl-nyg-sea-2026-12-13,162.23,7582.38,2417.9,0.27,0.2775
+1796616679,hou@pit,win,aec-nfl-hou-pit-2026-12-06,-2.86,12785016.45,0.0,,
+1796616679,hou@pit,spread,asc-nfl-hou-pit-2026-12-06-neg-2pt5,-2.86,780722.7,0.0,,
+1796616679,hou@pit,spread,asc-nfl-hou-pit-2026-12-06-neg-1pt5,-2.86,648277.5,0.0,,
+1796616679,hou@pit,spread,asc-nfl-hou-pit-2026-12-06-neg-3pt5,-2.86,429649.08,0.0,,
+1796616679,hou@pit,total,tsc-nfl-hou-pit-2026-12-06-total-39pt5,-2.86,163275.68,0.0,,
+1796616679,hou@pit,total,tsc-nfl-hou-pit-2026-12-06-total-40pt5,-2.86,63771.69,0.0,,
+1796616679,hou@pit,total,tsc-nfl-hou-pit-2026-12-06-total-37pt5,-2.86,118292.39,0.0,,
+1796616679,hou@pit,1h spread,asc-nfl-hou-pit-2026-12-06-1h-neg-1pt5,-2.86,43677.35,0.0,,
+1796616679,hou@pit,1h spread,asc-nfl-hou-pit-2026-12-06-1h-neg-2pt5,-2.86,28416.77,0.0,,
+1796616679,hou@pit,1h total,tsc-nfl-hou-pit-2026-12-06-1h-18pt5,-2.86,52671.15,0.0,,
+1796616679,hou@pit,1h total,tsc-nfl-hou-pit-2026-12-06-1h-20pt5,-2.86,7764.56,0.0,,
+1796616679,hou@pit,1q total,tsc-nfl-hou-pit-2026-12-06-1q-7pt5,-2.86,12272.53,0.0,,
+1796616679,hou@pit,fg team total,tsc-nfl-hou-pit-2026-12-06-tt-hou-20pt5,-2.86,3470.29,0.0,,
+1796616679,hou@pit,1h team total,tsc-nfl-hou-pit-2026-12-06-tt1h-hou-9pt5,-2.86,23572.41,0.0,,
+1796616679,hou@pit,fg team total,tsc-nfl-hou-pit-2026-12-06-tt-pit-19pt5,-2.86,6702.78,0.0,,
+1796616679,hou@pit,1h team total,tsc-nfl-hou-pit-2026-12-06-tt1h-pit-9pt5,-2.86,2289.69,0.0,,
+1796616679,dal@sea,win,aec-nfl-dal-sea-2026-12-07,21.06,601865.2,146569.58,0.2675,0.27
+1796616679,dal@sea,spread,asc-nfl-dal-sea-2026-12-07-neg-1pt5,21.06,3148.23,768.23,0.23,0.24
+1796616679,dal@sea,spread,asc-nfl-dal-sea-2026-12-07-neg-2pt5,21.06,1382.59,820.59,0.21,0.23
+1796616679,dal@sea,spread,asc-nfl-dal-sea-2026-12-07-neg-3pt5,21.06,643.67,173.67,0.16,0.175
+1796616679,dal@sea,total,tsc-nfl-dal-sea-2026-12-07-total-51pt5,21.06,156961.83,36432.8,0.49,0.495
+1796616679,dal@sea,total,tsc-nfl-dal-sea-2026-12-07-total-52pt5,21.06,24344.8,23480.04,0.465,0.47
+1796616679,dal@sea,total,tsc-nfl-dal-sea-2026-12-07-total-53pt5,21.06,4662.71,939.71,0.44,0.445
+1796616679,dal@sea,1h spread,asc-nfl-dal-sea-2026-12-07-1h-pos-3pt5,21.06,0.0,0.0,0.46,0.48
+1796616679,dal@sea,1h spread,asc-nfl-dal-sea-2026-12-07-1h-pos-4pt5,21.06,113.84,61.84,0.52,0.53
+1796616679,dal@sea,1h total,tsc-nfl-dal-sea-2026-12-07-1h-25pt5,21.06,0.0,0.0,0.52,0.54
+1796616679,dal@sea,1h total,tsc-nfl-dal-sea-2026-12-07-1h-26pt5,21.06,63.13,9.13,0.49,0.51
+1796616679,dal@sea,1q total,tsc-nfl-dal-sea-2026-12-07-1q-8pt5,21.06,0.0,0.0,0.55,0.63
+1796616679,dal@sea,fg team total,tsc-nfl-dal-sea-2026-12-07-tt-dal-23pt5,21.06,20.52,20.52,0.41,0.45
+1796616679,dal@sea,1h team total,tsc-nfl-dal-sea-2026-12-07-tt1h-dal-10pt5,21.06,101.02,41.91,0.42,0.45
+1796616679,dal@sea,fg team total,tsc-nfl-dal-sea-2026-12-07-tt-sea-28pt5,21.06,15.98,13.98,0.54,0.57
+1796616679,dal@sea,1h team total,tsc-nfl-dal-sea-2026-12-07-tt1h-sea-14pt5,21.06,504.82,84.82,0.48,0.5
+1796616679,min@ne,win,aec-nfl-min-ne-2026-12-10,93.06,37265.5,12834.71,0.6875,0.69
+1796616679,tb@bal,win,aec-nfl-tb-bal-2026-12-13,157.81,9714.53,1472.6,0.455,0.465
+1796616679,hou@was,win,aec-nfl-hou-was-2026-12-13,157.81,11331.44,2172.87,0.61,0.6125
+1796616679,den@nyj,win,aec-nfl-den-nyj-2026-12-13,157.81,9236.1,1839.23,0.6425,0.65
+1796616679,chi@mia,win,aec-nfl-chi-mia-2026-12-13,157.81,22981.03,5409.14,0.9225,0.9275
+1796616679,no@car,win,aec-nfl-no-car-2026-12-13,157.81,1146.06,224.9,0.2625,0.2725
+1796616679,ten@det,win,aec-nfl-ten-det-2026-12-13,157.81,92620.26,13790.08,0.185,0.1875
+1796616679,lac@lv,win,aec-nfl-lac-lv-2026-12-13,160.89,9224.2,1503.68,0.3475,0.3525
+1796616679,kc@cin,win,aec-nfl-kc-cin-2026-12-13,157.81,41571.61,10468.61,0.5325,0.5375
+1796616679,buf@gb,win,aec-nfl-buf-gb-2026-12-13,165.14,9286.54,3521.13,0.5825,0.585
+1796616679,ind@phi,win,aec-nfl-ind-phi-2026-12-13,157.81,4735.56,1029.74,0.3525,0.355
+1796616679,pit@jax,win,aec-nfl-pit-jax-2026-12-14,189.06,7966.71,1770.01,0.2925,0.3
+1796616679,atl@cle,win,aec-nfl-atl-cle-2026-12-13,157.81,4170.15,944.62,0.3425,0.345
+1796616679,nyg@sea,win,aec-nfl-nyg-sea-2026-12-13,161.23,7934.92,2546.43,0.2675,0.2775
