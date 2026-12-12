@@ -1,0 +1,3 @@
+quotes {'kalshi': 17997, 'us': 1800} | games 1 | hours 5.0 | games seen live ['sas@bos']
+no overlapping quotes from two exchanges - nothing to analyze
+no spread/total rungs recorded
