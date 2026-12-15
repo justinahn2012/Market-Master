@@ -58,3 +58,16 @@ Everything tested up to 2026-12-01 is summarised in `FINDINGS.md`.
 
 - **N10 forward tally (2026-12-06):** 3 qualifying games (forecast rain ≥2mm within 3h of kickoff). JAX@CHI 6.5mm, total 36 vs 42.5 (under); WAS@TEN 2.6mm, 47 vs 41.5 (over); HOU@PIT 14mm at 15 min before kick, 23 vs 36.5 (under). Unders 2 of 3. Needs 40.
 - **P5.2 re-check, Sunday 2026-12-06 early slate (10 games, 280 moneyline moves of 3¢+):** Polymarket US first by ≥1 s in 57%, Kalshi first in 5%, same second 38%; vs Polymarket intl, US first 92%. Copying a US move on Kalshi (buy 1 s later, sell 60 s later): 183 trades in 11 games, −3.5¢ a round trip (interval −4.1 to −2.9¢), won 10%. Confirms KC@LA: US leads, nothing to trade. Kalshi vs intl crossings: 120 + 77 episodes on two windows, about $1 per game-hour at 1,000 shares per episode lasting ≥3 s.
+
+## N14 — pregame line movement on Kalshi NFL moneylines (logged 2026-12-15, before running)
+- Data: hourly yes bid/ask candles for one game-winner ticker per game from 7 days before kickoff to kickoff, all games with known kickoffs (Aug 2025 to Dec 2026), plus the result.
+- H14a (momentum): the move from T−72h to T−24h vs the move from T−24h to kickoff. Trade: buy the side that moved (≥3¢) at T−24h's ask, sell at the last pre-kick bid. Profit per game after both taker fees.
+- H14b (late steam): a move of ≥3¢ in the last 3 hours. Does the price keep going into kickoff, and does the outcome beat the closing price in the move's direction? Hold to settlement from the closing ask.
+- H14c (overreaction, Moskowitz et al.): after a total pregame move of ≥5¢ (T−7d or first price to close), buy the side that moved against it at close and hold to settlement.
+- One trade per game per rule; bootstrap by game. Three rules, disclosed. Pass: interval above zero after fees.
+
+## N15 — selling parlays (combos) on Kalshi (logged 2026-12-15, before running)
+- Background: press analysis of Kalshi data reports parlay buyers lost about 15¢ per dollar in Jan–Apr 2026, and a 2026 paper finds cross-game parlays priced above the product of their legs. Quoting is through RFQ; makers set prices.
+- Data: all Kalshi trades in combo markets (`KXMVE…` tickers) in sampled windows across recent weeks, with each market's settled result and leg count.
+- Measure: profit per contract for the seller of "yes" (price − outcome; fees shown separately), contract-weighted, by leg count (2, 3–4, 5–7, 8+) and NFL vs other; bootstrap by day, since one day's combos share legs.
+- Pass: sellers profit with the interval above zero. This says the house side wins on average; whether a new quoter wins RFQs without adverse selection is a separate, later test (paper quoting).
