@@ -63,3 +63,4 @@ Read this before testing anything. It lists what has already been tested, with s
 2. Kalshi's `/markets` list produced fake cross-exchange gaps (see above).
 3. A similarity-weighted model drifts toward ordinary games when the target is extreme. Re-weight so the weighted lines match the target (`scan_nfl.tilted`), or better, so weighted results reproduce the market's own prices (`derivs.market_weights`).
 4. Thin-market "prices" in history can be empty-book midpoints. Always split results by volume.
+- **Windows defined by the end of a game leak the future** (N17, 2026-12-15). "Last 10 minutes before the final play" excludes games that went long because of a comeback or overtime, which made selling late longshots look like +4.3¢. Use the game clock known at the time.

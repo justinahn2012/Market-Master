@@ -71,3 +71,11 @@ Everything tested up to 2026-12-01 is summarised in `FINDINGS.md`.
 - Data: all Kalshi trades in combo markets (`KXMVE…` tickers) in sampled windows across recent weeks, with each market's settled result and leg count.
 - Measure: profit per contract for the seller of "yes" (price − outcome; fees shown separately), contract-weighted, by leg count (2, 3–4, 5–7, 8+) and NFL vs other; bootstrap by day, since one day's combos share legs.
 - Pass: sellers profit with the interval above zero. This says the house side wins on average; whether a new quoter wins RFQs without adverse selection is a separate, later test (paper quoting).
+
+## N16 — referee crews and totals (logged 2026-12-15, before running)
+- Data: data/games.csv (1999–2025, closing total and referee). Walk-forward: a referee's under rate over the previous 2 seasons (≥24 games) predicts this season. Bet under when the prior rate is ≥55%, over when ≤45%, at −110. Profit per bet by era (2005–2014, 2015–2025). Pass: positive in both eras with the later era's interval above zero.
+
+## N17 — the last ten minutes (logged 2026-12-15, before running)
+- From the 2026 Kalshi calibration paper: prices bend away from calibration near expiry (insurance-like demand from holders of losing positions). Data: N11 minute candles for 459 games. In the last 10 minutes of real time before the final play, take the first moment a team's mid is 3–15¢ (or 85–97¢), and sell the longshot (buy the leader at the ask) and hold to settlement; mirror (buy the longshot) as control. One trade per game; bootstrap by game.
+- **N16 result (2026-12-15): killed.** Referee crews' prior two-season under rate does not carry over: 2005–2014 1,192 bets won 48.8% (ROI −6.8%); 2015–2025 1,429 bets won 50.0% (−4.6%).
+- **N17 result (2026-12-15): killed, after removing hindsight.** The first pass defined "last 10 minutes" from the final play's time, which is not known in real time and drops comeback/overtime paths: it showed selling longshots at +4.3¢ (interval +1.5 to +6.5). Re-done on the game clock known at the time (4th quarter, ≤5:00, ≤10:00, ≤2:00 left): +0.6¢, −0.6¢, +0.6¢, every interval spanning zero. Recorded in FINDINGS §5 as a mistake to avoid: never define a window by when the game ends.
