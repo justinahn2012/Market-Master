@@ -1,0 +1,33 @@
+name: research
+# One-off research pulls of public market data. Usage: dispatch with job=n14 or job=n15.
+on:
+  workflow_dispatch:
+    inputs:
+      job: { description: 'n14 or n15', default: 'n14' }
+  push:
+    branches: [main]
+    paths: ['n14_pull.py', 'n15_pull.py', '.github/workflows/research.yml']
+permissions:
+  contents: write
+concurrency: research
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install requests
+      - run: |
+          mkdir -p out/research
+          python -u n14_pull.py data/nfl_games.json out/research/n14.json
+          if [ -f n15_pull.py ]; then timeout 150m python -u n15_pull.py out/research/n15.csv || true; fi
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "edge-monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add out/research/
+          git commit -m "research pull $(date -u +%FT%H:%MZ)" || echo "nothing to save"
+          git pull --rebase -X theirs -q && git push -q
