@@ -21,8 +21,8 @@ jobs:
       - run: pip install requests
       - run: |
           mkdir -p out/research
-          python -u n14_pull.py data/nfl_games.json out/research/n14.json
-          if [ -f n15_pull.py ]; then timeout 150m python -u n15_pull.py out/research/n15.csv || true; fi
+          if [ ! -f out/research/n14.json ]; then python -u n14_pull.py data/nfl_games.json out/research/n14.json; fi
+          if [ -f n15_pull.py ]; then PAGE_MINUTES=60 timeout 200m python -u n15_pull.py out/research/n15b.csv 6000 || true; fi
       - name: Save
         if: always()
         run: |

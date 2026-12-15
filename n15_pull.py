@@ -16,17 +16,21 @@ def get(p, **q):
         return r.json()
     return {}
 ms = []
+PER_PAGE = 12                       # take a few markets from every page so the sample spans the whole season
+BUDGET = float(os.environ.get('PAGE_MINUTES', '40')) * 60
 for ser in SERIES:
     for ep in ('/markets', '/historical/markets'):
-        cur = None; pages = 0
-        while pages < 60:
+        cur = None; t0 = time.time(); pages = 0
+        while time.time() - t0 < BUDGET / (len(SERIES) * 2):
             q = dict(series_ticker=ser, limit=1000, **({'cursor': cur} if cur else {}))
             if ep == '/markets': q['status'] = 'settled'
             j = get(ep, **q); B = j.get('markets', []); pages += 1
-            ms += [dict(m, _ser=ser, _hist=ep.startswith('/hist')) for m in B if m.get('result') in ('yes', 'no') and float(m.get('volume_fp') or 0) > 0]
+            B = [dict(m, _ser=ser, _hist=ep.startswith('/hist')) for m in B if m.get('result') in ('yes', 'no') and float(m.get('volume_fp') or 0) > 0]
+            random.Random(pages).shuffle(B); ms += B[:PER_PAGE]
             cur = j.get('cursor')
-            if not cur or not B: break
-        print(ser, ep, len(ms), flush=True)
+            if not cur or not j.get('markets'): break
+        days = sorted({m['close_time'][:10] for m in ms if m['_ser'] == ser})
+        print(ser, ep, 'pages', pages, 'sampled', len(ms), 'days', len(days), days[:1], days[-1:], flush=True)
 random.Random(15).shuffle(ms); ms = ms[:NS]
 f = open(OUT, 'w', newline=''); w = csv.writer(f)
 w.writerow(['series', 'ticker', 'close_time', 'result', 'legs', 'ts', 'yes_price', 'count', 'taker_side'])
