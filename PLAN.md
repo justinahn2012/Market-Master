@@ -214,9 +214,9 @@ Order to run them: N1 and N8 first (data already in hand), then N6 and N7 (histo
 
 ## Idea queue added 2026-12-15 (Justin: "more research … line movements or even parlays or something")
 Ordered by expected value of testing. Each needs a HYPOTHESES entry before it runs.
-- **N15 Parlay seller (running).** Kalshi parlay buyers reportedly lose ~15¢ per $; makers quote through RFQ. Test the seller's side on real Kalshi combo trades. If it holds, the follow-up is a paper RFQ quoter on Polymarket US combos (retail maker eligibility to confirm) using our leg fair values and a correlation model (we have per-game joint distributions from `market_weights`).
+- **N15 Parlay seller (tested 12-16: inconclusive, outcome noise too large over 16 days).** Kalshi parlay buyers reportedly lose ~15¢ per $; makers quote through RFQ. Test the seller's side on real Kalshi combo trades. If it holds, the follow-up is a paper RFQ quoter on Polymarket US combos (retail maker eligibility to confirm) using our leg fair values and a correlation model (we have per-game joint distributions from `market_weights`).
 - **N18 Correlated legs.** Same-game combos where the legs move together (favorite + over, QB yards + WR yards, team win + RB rushing yards). Compare combo prices with our joint model and outcomes on Kalshi combo trades, by correlation type. Either side may be mispriced; makers price correlation coarsely.
-- **N14 Line movement (running).** Momentum T−72h→T−24h, late steam, overreaction fade, on Kalshi hourly history.
+- **N14 Line movement (killed 12-15).** Momentum T−72h→T−24h, late steam, overreaction fade, on Kalshi hourly history.
 - **N19 News latency.** Inactives (90 min before kickoff) and in-game injuries: how fast do Polymarket US props and moneylines reprice after the official news? Use ESPN news/injury feeds and the websocket recorder; a taker edge exists only if repricing takes more than a few seconds.
 - **N20 Sportsbook leads.** Do sharp sportsbook lines (Pinnacle via a paid odds feed) move before prediction markets pregame? Needs an odds API key from Justin (The Odds API has a free tier).
 - **N21 Game-total over bias.** Props showed over-buying; 64% of totals money goes to overs (published study). Test Kalshi game totals and team totals the way N13 tested props, and the maker side with real fills.
@@ -224,3 +224,4 @@ Ordered by expected value of testing. Each needs a HYPOTHESES entry before it ru
 - **N23 Closing-line value as the headline metric.** Report every paper fill's value at the close (already `marked_at_close`); a strategy is only real if this is positive over hundreds of fills, regardless of short-run results.
 - **N24 Rule mismatches.** Differences between Kalshi and Polymarket US settlement rules (inactive players, overtime in quarter markets, stat corrections) that make the same-named market worth different amounts.
 - Dead on arrival (already tested): schedule spots and classic angles (FINDINGS), referee crews (N16), last-minutes longshots (N17), ESPN win probability (N11), trailing team (N12).
+- 2026-12-16 N14 killed; N15 inconclusive. Next in the queue: N18 (combo price vs product of leg prices at trade time: a pricing test that needs few days) and confirming whether a retail Polymarket US account can quote combos.
