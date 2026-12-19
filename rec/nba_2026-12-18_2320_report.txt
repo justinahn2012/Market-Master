@@ -1,0 +1,32 @@
+quotes {'kalshi': 215988, 'intl': 178929, 'us': 21600} | games 12 | hours 5.0 | games seen live ['chi@sas', 'cle@det', 'gsw@tor', 'hou@mem', 'lac@mia', 'lal@min', 'nyk@was', 'okc@cha', 'orl@bkn', 'phx@mil', 'sac@nop', 'uta@bos']
+
+== LIVE play: Polymarket intl vs Kalshi, 90048 game-seconds across 12 games
+  book width: intl median 0.010, Kalshi median 0.010 | abs mid diff mean 0.0031 p95 0.010
+  crossed (one bid above the other ask): {'>=0.5c': '1.15%', '>=1c': '0.90%', '>=2c': '0.04%', '>=3c': '0.02%', '>=5c': '0.00%'}
+  profitable after both taker fees: 0.054% of seconds
+  episodes: 38 (1.5 per game-hour) | duration median 1s, p75 1s, max 4s | lasting >=3s: 4, >=5s: 0, >=10s: 0
+  net edge per share: median 0.003, mean 0.006 | size at top median 53 | $ if you got 1,000 shares of every episode >=3s: 1 (0 per game-hour)
+  direction: {'buy kalshi': 19, 'buy intl': 19}
+      g        start  secs  peak  mean   size  price        dir   usd
+sac@nop 1797650605.0   4.0 0.004 0.003   5.00  0.987 buy kalshi 0.017
+cle@det 1797648871.0   4.0 0.001 0.001 305.23  0.015   buy intl 0.242
+cle@det 1797648864.0   3.0 0.001 0.001 499.11  0.015   buy intl 0.396
+lac@mia 1797649251.0   3.0 0.002 0.002 123.35  0.007   buy intl 0.242
+okc@cha 1797646112.0   2.0 0.003 0.003 350.01  0.055   buy intl 0.918
+chi@sas 1797650345.0   1.0 0.001 0.001   0.49  0.825 buy kalshi 0.001
+  lead-lag on 623 moves of 3c+: Polymarket first by >=1s in 17%, Kalshi first by >=1s in 21%, same second 62% | median lead 0.0s
+
+== pregame: Polymarket intl vs Kalshi, 62640 game-seconds across 12 games
+  book width: intl median 0.010, Kalshi median 0.010 | abs mid diff mean 0.0034 p95 0.010
+  crossed (one bid above the other ask): {'>=0.5c': '0.57%', '>=1c': '0.57%', '>=2c': '0.03%', '>=3c': '0.00%', '>=5c': '0.00%'}
+  profitable after both taker fees: 0.000% of seconds
+  lead-lag on 2 moves of 3c+: Polymarket first by >=1s in 50%, Kalshi first by >=1s in 50%, same second 0% | median lead 0.5s
+
+== LIVE play: Polymarket US fresh snapshots vs the other two, 2202 snapshots across 12 games
+  US book width median 0.010 (others 0.010) | US mid minus others: mean +0.0000, mean abs 0.0031, p95 abs 0.010
+  US quote beyond both other exchanges: {'>=0.5c': '1.7%', '>=1c': '1.5%', '>=2c': '0.5%', '>=3c': '0.3%'} | beyond them by more than the US taker fee: 0.5% of snapshots
+
+== pregame: Polymarket US fresh snapshots vs the other two, 1501 snapshots across 12 games
+  US book width median 0.010 (others 0.010) | US mid minus others: mean -0.0004, mean abs 0.0020, p95 abs 0.005
+  US quote beyond both other exchanges: {'>=0.5c': '0.0%', '>=1c': '0.0%', '>=2c': '0.0%', '>=3c': '0.0%'} | beyond them by more than the US taker fee: 0.0% of snapshots
+no spread/total rungs recorded
